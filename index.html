@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ENGL 214 — Academic &amp; Professional Communication</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ═══════════════════════════════════ SIDEBAR ═══════════════════════════════════ -->
+  <aside id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo-mark">214</div>
+      <div>
+        <div class="logo-title">ENGL 214</div>
+        <div class="logo-sub">KFUPM · T252</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <button class="nav-item active" data-section="dashboard" onclick="App.navigate('dashboard')">
+        <svg viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
+        Dashboard
+      </button>
+      <button class="nav-item" data-section="report" onclick="App.navigate('report')">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11z"/></svg>
+        Report Writing
+      </button>
+      <button class="nav-item" data-section="exam" onclick="App.navigate('exam')">
+        <svg viewBox="0 0 24 24"><path d="M9 11H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2zm2-7h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V9h14v11z"/></svg>
+        Exam Prep
+      </button>
+      <button class="nav-item" data-section="jobs" onclick="App.navigate('jobs')">
+        <svg viewBox="0 0 24 24"><path d="M20 6h-2.18c.07-.44.18-.88.18-1.34A4.66 4.66 0 0 0 13.34 0c-1.3 0-2.43.52-3.27 1.35L9 2.46 7.93 1.35A4.6 4.6 0 0 0 4.66 0 4.66 4.66 0 0 0 0 4.66c0 .46.11.9.18 1.34H0v14h24V6h-4zm-10.7 0c-.31-.58-.5-1.23-.5-1.94a2.94 2.94 0 0 1 5.88 0c0 .71-.19 1.36-.5 1.94H9.3zM4.66 2a2.66 2.66 0 0 1 1.88.78l2.09 2.09C8.2 5.28 7.77 6 7.2 6H2.08A2.66 2.66 0 0 1 4.66 2zm16.76 16H2.58v-10h18.84v10z"/></svg>
+        Job Skills
+      </button>
+      <button class="nav-item" data-section="deadlines" onclick="App.navigate('deadlines')">
+        <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm4.24 16L11 13.84V7h2v6.1l4.72 2.84-.73 1.06z"/></svg>
+        Deadlines
+      </button>
+    </nav>
+
+    <!-- Upgrade eligibility — always visible -->
+    <div class="upgrade-panel" id="upgrade-panel">
+      <div class="upgrade-title">
+        <svg viewBox="0 0 24 24" width="14" height="14"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"/></svg>
+        Upgrade Eligibility
+      </div>
+      <div id="upgrade-checklist"></div>
+    </div>
+
+    <!-- API key -->
+    <div class="api-panel">
+      <label class="api-label">Anthropic API Key</label>
+      <div class="api-input-row">
+        <input type="password" id="api-key-input" placeholder="sk-ant-..." oninput="App.setApiKey(this.value)">
+        <span id="api-status" class="api-dot red"></span>
+      </div>
+      <div class="api-hint">Powers AI writing assistant</div>
+    </div>
+  </aside>
+
+  <!-- ═══════════════════════════════════ MAIN ═══════════════════════════════════ -->
+  <main id="main-content">
+
+    <section id="section-dashboard"  class="section active"></section>
+    <section id="section-report"     class="section"></section>
+    <section id="section-exam"       class="section"></section>
+    <section id="section-jobs"       class="section"></section>
+    <section id="section-deadlines"  class="section"></section>
+
+  </main>
+</div>
+
+<!-- ═══════════════════════════════════ GLOBAL APP ══════════════════════════════ -->
+<script>
+'use strict';
+
+/* ─────────────────────────── COURSE DATA ─────────────────────────── */
+const COURSE = {
+  latePenaltyPerDay: 5,        // % per day
+  maxLateDays: 7,              // after this → F
+  plagiarismThreshold: 5,      // % similarity to start worrying
+  reportWordMin: 1600,
+  reportWordMax: 1900,
+  model: 'claude-sonnet-4-5',  // Anthropic model
+
+  assignments: [
+    // id, label, date (YYYY-MM-DD), weight (%), graded, section
+    { id: 'report_title',    label: 'Report Title',                     date: '2026-01-29', weight: 1,  graded: true,  section: 'report'    },
+    { id: 'source_notes_1',  label: 'Source Notes 1',                   date: '2026-02-05', weight: 2,  graded: true,  section: 'report'    },
+    { id: 'progress_report', label: 'Progress Report',                  date: '2026-02-10', weight: 5,  graded: true,  section: 'report'    },
+    { id: 'writing_test',    label: 'In-Class Writing Test',            date: '2026-02-17', weight: 10, graded: true,  section: 'report'    },
+    { id: 'source_notes_2',  label: 'Source Notes 2',                   date: '2026-02-24', weight: 2,  graded: true,  section: 'report'    },
+    { id: 'midterm',         label: 'Midterm Exam',                     date: '2026-03-03', weight: 15, graded: true,  section: 'exam'      },
+    { id: 'draft_1',         label: 'Report Draft 1',                   date: '2026-03-10', weight: 10, graded: true,  section: 'report'    },
+    { id: 'draft_2',         label: 'Report Draft 2 (NG)',              date: '2026-04-07', weight: 0,  graded: false, section: 'report'    },
+    { id: 'job_skills',      label: 'Job Ad + Cover Letter + Résumé',   date: '2026-04-16', weight: 10, graded: true,  section: 'jobs'      },
+    { id: 'draft_3',         label: 'Report Draft 3',                   date: '2026-04-23', weight: 10, graded: true,  section: 'report'    },
+    { id: 'presentation',    label: 'Report Presentation',              date: '2026-04-26', weight: 20, graded: true,  section: 'report'    },
+    { id: 'final_exam',      label: 'Final Exam',                       date: '2026-05-12', weight: 15, graded: true,  section: 'exam'      },
+  ],
+
+  upgradeRules: [
+    { id: 'absences',      label: 'Fewer than 4 unexcused absences'                        },
+    { id: 'min_grade',     label: 'Overall course grade of at least D (60%)'               },
+    { id: 'all_graded',    label: 'All graded assignments submitted'                        },
+    { id: 'on_time',       label: 'All assignments submitted on time'                       },
+    { id: 'no_plagiarism', label: 'No academic dishonesty penalties'                        },
+    { id: 'video',         label: 'Video recording submitted before deadline'               },
+    { id: 'no_asking',     label: 'Did NOT ask instructor/coordinator about upgrade status' },
+  ],
+
+  attendancePenalties: [
+    { absences: '1–3', penalty: 0,  note: 'None' },
+    { absences: '4',   penalty: -1, note: '−1%; ineligible for upgrade' },
+    { absences: '5',   penalty: -2, note: '−2%; ineligible for upgrade' },
+    { absences: '6',   penalty: -3, note: '−3%; ineligible for upgrade' },
+    { absences: '7',   penalty: -4, note: '−4%; ineligible for upgrade' },
+    { absences: '8',   penalty: -5, note: '−5%; ineligible for upgrade' },
+    { absences: '9',   penalty: -6, note: '−6%; ineligible for upgrade' },
+    { absences: '10+', penalty: 0,  note: 'DN grade' },
+  ],
+
+  gradeBoundaries: [
+    { letter: 'A+', min: 95 }, { letter: 'A', min: 90 },
+    { letter: 'B+', min: 85 }, { letter: 'B', min: 80 },
+    { letter: 'C+', min: 75 }, { letter: 'C', min: 70 },
+    { letter: 'D+', min: 65 }, { letter: 'D', min: 60 },
+    { letter: 'F',  min: 0  },
+  ],
+
+  continuityRules: [
+    'Cite the same sources from Source Notes in your In-Class Drafts.',
+    'In-Class Drafts must be typed as-is into Draft 1 & 2 (only spelling/punctuation fixes allowed).',
+    'At least 2 of 4 Source Notes sources must appear in Draft 3.',
+    'Presentation must not introduce content absent from Draft 3.',
+  ],
+
+  csTopics: [
+    'Cybersecurity threats and mitigation strategies',
+    'Artificial intelligence and machine learning adoption',
+    'Cloud computing security and reliability',
+    'Software piracy and digital rights management',
+    'Malware and ransomware: causes and solutions',
+    'Data privacy and surveillance technologies',
+    'Internet of Things (IoT) security vulnerabilities',
+    'Quantum computing: opportunities and challenges',
+    'Generative AI: ethical risks and governance',
+    'Open-source software: risks and benefits',
+    'Social media misinformation and platform accountability',
+    'Blockchain technology in supply chain management',
+    'Remote work cybersecurity challenges',
+    'E-waste and environmental impact of computing',
+    'Algorithmic bias in AI decision systems',
+  ],
+};
+
+/* ─────────────────────────── DEFAULT STATE ─────────────────────────── */
+const DEFAULT_STATE = {
+  apiKey: '',
+  absences: 0,
+  lates: 0,
+
+  assignments: Object.fromEntries(
+    COURSE.assignments.map(a => [a.id, { done: false, late: false, letterGrade: null }])
+  ),
+
+  upgrade: Object.fromEntries(
+    COURSE.upgradeRules.map(r => [r.id, r.id === 'no_asking'])   // 'no_asking' defaults true
+  ),
+
+  report: {
+    title: '',
+    topic: '',
+    majorFocus: 'Computer Science / IT',
+    sources: [],                // [{id, apa, summary, notes}]
+    outline: '',
+    abstract: '',
+    draft1: '',
+    draft2: '',
+    draft3: '',
+    step: 0,                    // 0=topic, 1=outline, 2=abstract, 3=draft1, 4=draft2, 5=draft3
+    draft1Sources: [],          // source ids used — for continuity check
+    draft3Sources: [],
+  },
+
+  exam: {
+    midterm: { scores: [], lastAttempt: null },
+    final:   { scores: [], lastAttempt: null },
+  },
+
+  jobs: {
+    coverLetter: '',
+    resume: '',
+    jobAdText: '',
+    jobAdAnalysis: '',
+    emailDrafts: [],
+  },
+};
+
+/* ─────────────────────────── APP CORE ─────────────────────────── */
+const App = (() => {
+  let state = {};
+  let currentSection = 'dashboard';
+
+  /* ── persistence ── */
+  function load() {
+    try {
+      const saved = localStorage.getItem('engl214_state');
+      state = saved ? deepMerge(structuredClone(DEFAULT_STATE), JSON.parse(saved)) : structuredClone(DEFAULT_STATE);
+    } catch {
+      state = structuredClone(DEFAULT_STATE);
+    }
+  }
+
+  function save() {
+    try { localStorage.setItem('engl214_state', JSON.stringify(state)); } catch {}
+  }
+
+  function deepMerge(target, source) {
+    for (const key of Object.keys(source)) {
+      if (source[key] && typeof source[key] === 'object' && !Array.isArray(source[key])) {
+        if (!target[key] || typeof target[key] !== 'object') target[key] = {};
+        deepMerge(target[key], source[key]);
+      } else {
+        target[key] = source[key];
+      }
+    }
+    return target;
+  }
+
+  /* ── navigation ── */
+  function navigate(section) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+    document.getElementById('section-' + section).classList.add('active');
+    document.querySelector(`[data-section="${section}"]`).classList.add('active');
+    currentSection = section;
+
+    // Delegate render to module
+    const renders = {
+      dashboard: window.dashboard,
+      report:    window.report,
+      exam:      window.exam,
+      jobs:      window.jobs,
+      deadlines,
+    };
+    if (renders[section]?.render) renders[section].render();
+  }
+
+  /* ── api key ── */
+  function setApiKey(val) {
+    state.apiKey = val.trim();
+    save();
+    updateApiStatus();
+  }
+
+  function updateApiStatus() {
+    const dot = document.getElementById('api-status');
+    if (dot) dot.className = 'api-dot ' + (state.apiKey ? 'green' : 'red');
+  }
+
+  /* ── upgrade checklist ── */
+  function renderUpgradePanel() {
+    const el = document.getElementById('upgrade-checklist');
+    if (!el) return;
+
+    // Auto-compute some upgrade criteria from state
+    const s = state;
+    const absOk    = (s.absences + Math.floor(s.lates / 3)) < 4;
+    const allDone  = COURSE.assignments.filter(a => a.graded).every(a => s.assignments[a.id]?.done);
+    const onTime   = COURSE.assignments.filter(a => a.graded).every(a => !s.assignments[a.id]?.late);
+    const noPlagi  = s.upgrade.no_plagiarism;
+    const videoOk  = s.upgrade.video;
+    const noAsking = s.upgrade.no_asking;
+
+    s.upgrade.absences = absOk;
+    s.upgrade.all_graded = allDone;
+    s.upgrade.on_time = onTime;
+
+    const checks = [
+      [absOk,              'absences',      `< 4 absences (${s.absences} now)`],
+      [s.upgrade.min_grade,'min_grade',     'Grade ≥ D (60%)'],
+      [allDone,            'all_graded',    'All assignments done'],
+      [onTime,             'on_time',       'All on time'],
+      [noPlagi,            'no_plagiarism', 'No plagiarism penalty'],
+      [videoOk,            'video',         'Video recording submitted'],
+      [noAsking,           'no_asking',     "Didn't ask about upgrade"],
+    ];
+
+    const allMet = checks.every(([v]) => v);
+    el.innerHTML = checks.map(([ok, id, lbl]) =>
+      `<div class="upgrade-item ${ok ? 'ok' : 'no'}" onclick="App.toggleUpgrade('${id}')">
+        <span class="upgrade-icon">${ok ? '✓' : '✗'}</span>
+        <span>${lbl}</span>
+      </div>`
+    ).join('') +
+    `<div class="upgrade-result ${allMet ? 'eligible' : 'ineligible'}">
+      ${allMet ? '★ Eligible for +2% upgrade' : 'Not yet eligible'}
+    </div>`;
+  }
+
+  function toggleUpgrade(id) {
+    // Only toggle manually-controlled ones
+    const manual = ['no_plagiarism', 'video', 'no_asking', 'min_grade'];
+    if (manual.includes(id)) {
+      state.upgrade[id] = !state.upgrade[id];
+      save();
+      renderUpgradePanel();
+    }
+  }
+
+  /* ── assignment helpers ── */
+  function markDone(id, done) {
+    if (state.assignments[id]) {
+      state.assignments[id].done = done;
+      // Check if late
+      const a = COURSE.assignments.find(x => x.id === id);
+      if (a && done) {
+        const due = new Date(a.date);
+        const now = new Date();
+        state.assignments[id].late = now > due;
+      }
+      save();
+      renderUpgradePanel();
+    }
+  }
+
+  function setLetterGrade(id, grade) {
+    if (state.assignments[id]) {
+      state.assignments[id].letterGrade = grade;
+      save();
+    }
+  }
+
+  /* ── AI call ── */
+  async function callAI(messages, onChunk) {
+    if (!state.apiKey) throw new Error('No API key. Enter your Anthropic API key in the sidebar.');
+
+    const resp = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {
+        'x-api-key': state.apiKey,
+        'anthropic-version': '2023-06-01',
+        'content-type': 'application/json',
+        'anthropic-dangerous-direct-browser-access': 'true',
+      },
+      body: JSON.stringify({
+        model: COURSE.model,
+        max_tokens: 2048,
+        stream: !!onChunk,
+        system: `You are an academic writing assistant for ENGL 214: Academic and Professional Communication at KFUPM.
+The student's major is Computer Science / IT.
+The course requires APA 7th edition citations. Reports must be 1,600–1,900 words, problem-solution format.
+Be concise, constructive, and academic in tone.`,
+        messages,
+      }),
+    });
+
+    if (!resp.ok) {
+      const err = await resp.json().catch(() => ({}));
+      throw new Error(err.error?.message || `API error ${resp.status}`);
+    }
+
+    if (onChunk) {
+      // Stream
+      const reader = resp.body.getReader();
+      const decoder = new TextDecoder();
+      let full = '';
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        const lines = decoder.decode(value).split('\n');
+        for (const line of lines) {
+          if (!line.startsWith('data: ')) continue;
+          const data = line.slice(6);
+          if (data === '[DONE]') continue;
+          try {
+            const ev = JSON.parse(data);
+            const chunk = ev.delta?.text || '';
+            if (chunk) { full += chunk; onChunk(full); }
+          } catch {}
+        }
+      }
+      return full;
+    } else {
+      const data = await resp.json();
+      return data.content[0].text;
+    }
+  }
+
+  /* ── utilities ── */
+  function getState()    { return state; }
+  function getSection()  { return currentSection; }
+
+  function daysUntil(dateStr) {
+    const now  = new Date(); now.setHours(0, 0, 0, 0);
+    const due  = new Date(dateStr); due.setHours(0, 0, 0, 0);
+    return Math.round((due - now) / 86400000);
+  }
+
+  function letterGrade(pct) {
+    for (const { letter, min } of COURSE.gradeBoundaries)
+      if (pct >= min) return letter;
+    return 'F';
+  }
+
+  function wordCount(text) {
+    return text ? text.trim().split(/\s+/).filter(Boolean).length : 0;
+  }
+
+  /* ── init ── */
+  function init() {
+    load();
+
+    // Restore API key input
+    const ki = document.getElementById('api-key-input');
+    if (ki && state.apiKey) ki.value = state.apiKey;
+    updateApiStatus();
+
+    renderUpgradePanel();
+    navigate('dashboard');
+  }
+
+  return {
+    init, navigate, save, load,
+    getState, getSection,
+    setApiKey, updateApiStatus,
+    markDone, setLetterGrade,
+    toggleUpgrade, renderUpgradePanel,
+    callAI,
+    daysUntil, letterGrade, wordCount,
+  };
+})();
+
+/* ─────────────────────────── SECTION PLACEHOLDERS ─────────────────────────── */
+// Each module (dashboard.js, report.js, exam.js, jobs.js) exposes:
+//   window.dashboard, window.report, window.exam, window.jobs
+// A thin "deadlines" module is defined inline here since it shares state closely.
+
+const deadlines = {
+  render() {
+    const el = document.getElementById('section-deadlines');
+    if (!el) return;
+    // Delegate to dashboard module which also owns the deadline view
+    el.innerHTML = buildDeadlineView();
+  }
+};
+
+function buildDeadlineView() {
+  const s = App.getState();
+  const now = new Date(); now.setHours(0,0,0,0);
+
+  const rows = COURSE.assignments.map(a => {
+    const d     = App.daysUntil(a.date);
+    const done  = s.assignments[a.id]?.done;
+    const late  = s.assignments[a.id]?.late;
+    const grade = s.assignments[a.id]?.letterGrade;
+    const abs   = d < 0;
+    const warn  = !done && d >= 0 && d <= 3;
+    const statusClass = done ? 'status-done' : abs ? 'status-past' : warn ? 'status-warn' : 'status-upcoming';
+    const statusLabel = done ? 'Done' : abs ? 'Past' : warn ? `${d}d left!` : `${d} days`;
+
+    return `
+    <tr class="${warn ? 'row-warn' : ''} ${done ? 'row-done' : ''}">
+      <td>
+        <strong>${a.label}</strong>
+        ${!a.graded ? '<span class="badge-ng">NG</span>' : ''}
+        ${late && !done ? '<span class="badge-late">LATE</span>' : ''}
+      </td>
+      <td>${new Date(a.date).toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric'})}</td>
+      <td>${a.weight > 0 ? a.weight + '%' : '—'}</td>
+      <td><span class="status-pill ${statusClass}">${statusLabel}</span></td>
+      <td>
+        ${grade ? `<span class="grade-pill">${grade}</span>` : ''}
+        ${a.graded ? `<select class="grade-select" onchange="App.setLetterGrade('${a.id}',this.value)" title="Set grade">
+          <option value="">Grade…</option>
+          ${['A+','A','B+','B','C+','C','D+','D','F'].map(g=>`<option${grade===g?' selected':''}>${g}</option>`).join('')}
+        </select>` : ''}
+      </td>
+      <td>
+        <label class="toggle-label">
+          <input type="checkbox" ${done?'checked':''} onchange="App.markDone('${a.id}',this.checked);deadlines.render();if(window.dashboard)dashboard.render();">
+          <span class="toggle-track"><span class="toggle-thumb"></span></span>
+        </label>
+      </td>
+    </tr>`;
+  }).join('');
+
+  // Upgrade eligibility section
+  const upg = s.upgrade;
+  const upgAll = Object.values(upg).every(Boolean);
+
+  // Attendance summary
+  const effAbs = s.absences + Math.floor(s.lates / 3);
+  const penaltyRow = COURSE.attendancePenalties.find(p => {
+    if (p.absences === '10+') return effAbs >= 10;
+    if (p.absences.includes('–')) {
+      const [lo, hi] = p.absences.split('–').map(Number);
+      return effAbs >= lo && effAbs <= hi;
+    }
+    return effAbs === Number(p.absences);
+  });
+
+  return `
+  <div class="page-header">
+    <h1>Deadline Tracker</h1>
+    <p>Full semester schedule · Mark assignments complete · Track upgrade eligibility</p>
+  </div>
+
+  <div class="card-grid-2">
+
+    <div class="card">
+      <div class="card-head">Attendance</div>
+      <div class="attendance-row">
+        <div class="att-block">
+          <span class="att-num" id="abs-display">${s.absences}</span>
+          <span class="att-lbl">Absences</span>
+          <div class="att-controls">
+            <button onclick="changeAtt('absences',-1)">−</button>
+            <button onclick="changeAtt('absences',1)">+</button>
+          </div>
+        </div>
+        <div class="att-block">
+          <span class="att-num" id="late-display">${s.lates}</span>
+          <span class="att-lbl">Lates (3 = 1 absence)</span>
+          <div class="att-controls">
+            <button onclick="changeAtt('lates',-1)">−</button>
+            <button onclick="changeAtt('lates',1)">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="att-penalty ${effAbs >= 4 ? 'penalty-active' : ''}">
+        Effective absences: <strong>${effAbs}</strong> — ${penaltyRow?.note || 'No penalty'}
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">Upgrade Eligibility (+2%)</div>
+      ${COURSE.upgradeRules.map(r => {
+        const ok = s.upgrade[r.id];
+        const manual = ['no_plagiarism','video','no_asking','min_grade'].includes(r.id);
+        return `<div class="upgrade-item-full ${ok?'ok':'no'}" ${manual?`onclick="App.toggleUpgrade('${r.id}');deadlines.render();"`:''} style="${manual?'cursor:pointer':''}">
+          <span>${ok?'✓':'✗'}</span> ${r.label}
+          ${manual ? '<small style="opacity:.6">(click to toggle)</small>' : ''}
+        </div>`;
+      }).join('')}
+      <div class="upgrade-result ${upgAll ? 'eligible' : 'ineligible'}" style="margin-top:10px">
+        ${upgAll ? '★ Eligible for +2% upgrade' : 'Not yet eligible for upgrade'}
+      </div>
+    </div>
+
+  </div>
+
+  <div class="card" style="margin-top:24px">
+    <div class="card-head">
+      Assignment Schedule
+      <span class="legend">
+        <span class="status-pill status-warn">≤3 days</span>
+        <span class="status-pill status-done">Done</span>
+        <span class="status-pill status-past">Past</span>
+      </span>
+    </div>
+    <div class="table-wrap">
+      <table class="deadline-table">
+        <thead><tr><th>Assignment</th><th>Due Date</th><th>Weight</th><th>Status</th><th>Grade</th><th>Done</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:24px">
+    <div class="card-head">Late Penalty Rules</div>
+    <ul class="rules-list">
+      <li>5% deducted per day late (even 15 minutes = 1 day)</li>
+      <li>After 7 days the assignment closes — grade becomes F (0%)</li>
+      <li>No resubmissions accepted after the deadline</li>
+      <li>Official excuse from Student Affairs required within 7 days of returning</li>
+    </ul>
+  </div>
+
+  <div class="card" style="margin-top:24px">
+    <div class="card-head">Continuity Rules (Report)</div>
+    <ul class="rules-list">
+      ${COURSE.continuityRules.map(r => `<li>${r}</li>`).join('')}
+    </ul>
+  </div>`;
+}
+
+window.changeAtt = function(field, delta) {
+  const s = App.getState();
+  s[field] = Math.max(0, (s[field] || 0) + delta);
+  App.save();
+  App.renderUpgradePanel();
+  deadlines.render();
+  if (window.dashboard) dashboard.render();
+};
+
+/* ─────────────────────────── BOOT ─────────────────────────── */
+document.addEventListener('DOMContentLoaded', () => App.init());
+</script>
+
+<script src="dashboard.js"></script>
+<script src="report.js"></script>
+<script src="exam.js"></script>
+<script src="jobs.js"></script>
+
+</body>
+</html>

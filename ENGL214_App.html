@@ -1,0 +1,3952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ENGL 214 — Academic &amp; Professional Communication</title>
+  <style>
+/* ═══════════════════════════════════════════════════════════════
+   ENGL 214 Assistant — Design System
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── Variables ── */
+:root {
+  --navy:        #0f172a;
+  --navy-mid:    #1e293b;
+  --navy-light:  #334155;
+  --blue:        #2563eb;
+  --blue-light:  #3b82f6;
+  --blue-pale:   #eff6ff;
+  --teal:        #0891b2;
+  --green:       #16a34a;
+  --green-pale:  #f0fdf4;
+  --amber:       #d97706;
+  --amber-pale:  #fffbeb;
+  --red:         #dc2626;
+  --red-pale:    #fef2f2;
+  --gray-50:     #f8fafc;
+  --gray-100:    #f1f5f9;
+  --gray-200:    #e2e8f0;
+  --gray-300:    #cbd5e1;
+  --gray-400:    #94a3b8;
+  --gray-500:    #64748b;
+  --gray-700:    #334155;
+  --gray-900:    #0f172a;
+  --text:        #1e293b;
+  --text-muted:  #64748b;
+  --radius:      8px;
+  --radius-lg:   12px;
+  --radius-xl:   16px;
+  --shadow:      0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.05);
+  --shadow-md:   0 4px 6px -1px rgba(0,0,0,.07), 0 2px 4px -2px rgba(0,0,0,.05);
+  --shadow-lg:   0 10px 15px -3px rgba(0,0,0,.08), 0 4px 6px -4px rgba(0,0,0,.05);
+  --sidebar-w:   256px;
+  --transition:  150ms ease;
+}
+
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 15px; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Inter', sans-serif;
+  background: var(--gray-100);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+button { cursor: pointer; font: inherit; border: none; background: none; }
+input, textarea, select { font: inherit; }
+a { color: var(--blue); }
+
+/* ═══ LAYOUT ══════════════════════════════════════════════════════ */
+#app {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ── Sidebar ── */
+#sidebar {
+  width: var(--sidebar-w);
+  min-width: var(--sidebar-w);
+  background: var(--navy);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0; left: 0;
+  height: 100vh;
+  overflow-y: auto;
+  z-index: 100;
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 16px 18px;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.logo-mark {
+  width: 40px; height: 40px;
+  background: var(--blue);
+  border-radius: var(--radius);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px; font-weight: 700; color: #fff;
+  flex-shrink: 0;
+}
+.logo-title { font-size: 15px; font-weight: 700; color: #fff; }
+.logo-sub   { font-size: 11px; color: var(--gray-400); }
+
+/* ── Nav ── */
+.sidebar-nav {
+  padding: 12px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+}
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: var(--radius);
+  color: var(--gray-400);
+  font-size: 13.5px;
+  font-weight: 500;
+  transition: all var(--transition);
+  text-align: left;
+  width: 100%;
+}
+.nav-item svg {
+  width: 17px; height: 17px;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+.nav-item:hover { background: rgba(255,255,255,.06); color: #fff; }
+.nav-item.active { background: var(--blue); color: #fff; }
+
+/* ── Upgrade panel ── */
+.upgrade-panel {
+  margin: 0 8px 4px;
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.07);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+}
+.upgrade-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--gray-400);
+  display: flex; align-items: center; gap: 5px;
+  margin-bottom: 8px;
+}
+.upgrade-title svg { fill: var(--amber); }
+.upgrade-item {
+  display: flex; align-items: flex-start; gap: 6px;
+  font-size: 11px; color: var(--gray-400);
+  padding: 3px 0;
+  cursor: default;
+}
+.upgrade-icon { font-size: 10px; margin-top: 2px; flex-shrink: 0; }
+.upgrade-item.ok  .upgrade-icon { color: var(--green); }
+.upgrade-item.no  .upgrade-icon { color: var(--red); }
+.upgrade-result {
+  margin-top: 8px;
+  padding: 5px 8px;
+  border-radius: var(--radius);
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+}
+.upgrade-result.eligible   { background: rgba(22,163,74,.15); color: #4ade80; }
+.upgrade-result.ineligible { background: rgba(220,38,38,.12);  color: #f87171; }
+
+/* ── API panel ── */
+.api-panel {
+  padding: 12px 14px 16px;
+  border-top: 1px solid rgba(255,255,255,.07);
+}
+.api-label  { font-size: 11px; font-weight: 600; color: var(--gray-400); text-transform: uppercase; letter-spacing: .05em; display: block; margin-bottom: 6px; }
+.api-input-row { display: flex; align-items: center; gap: 8px; }
+.api-input-row input {
+  flex: 1; min-width: 0;
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: var(--radius);
+  padding: 7px 10px;
+  color: #fff;
+  font-size: 12px;
+}
+.api-input-row input::placeholder { color: var(--gray-500); }
+.api-input-row input:focus { outline: none; border-color: var(--blue-light); }
+.api-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.api-dot.green { background: var(--green); }
+.api-dot.red   { background: var(--red); }
+.api-hint { font-size: 10px; color: var(--gray-500); margin-top: 4px; }
+
+/* ── Main content ── */
+#main-content {
+  margin-left: var(--sidebar-w);
+  flex: 1;
+  min-height: 100vh;
+  overflow-y: auto;
+}
+
+/* ── Sections ── */
+.section { display: none; padding: 32px; min-height: 100vh; }
+.section.active { display: block; }
+
+/* ═══ COMMON COMPONENTS ══════════════════════════════════════════ */
+
+/* Page header */
+.page-header { margin-bottom: 28px; }
+.page-header h1 { font-size: 24px; font-weight: 700; color: var(--gray-900); }
+.page-header p  { color: var(--text-muted); margin-top: 4px; font-size: 14px; }
+
+/* Cards */
+.card {
+  background: #fff;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.card-head {
+  padding: 16px 20px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--gray-700);
+  border-bottom: 1px solid var(--gray-100);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.card-body { padding: 20px; }
+
+/* Grid layouts */
+.card-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+.card-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+.card-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 14px;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 9px 18px;
+  border-radius: var(--radius);
+  font-size: 13.5px;
+  font-weight: 600;
+  transition: all var(--transition);
+  white-space: nowrap;
+}
+.btn-primary   { background: var(--blue);  color: #fff; }
+.btn-primary:hover   { background: #1d4ed8; }
+.btn-secondary { background: var(--gray-100); color: var(--gray-700); border: 1px solid var(--gray-200); }
+.btn-secondary:hover { background: var(--gray-200); }
+.btn-success   { background: var(--green);  color: #fff; }
+.btn-success:hover   { background: #15803d; }
+.btn-danger    { background: var(--red);    color: #fff; }
+.btn-danger:hover    { background: #b91c1c; }
+.btn-outline   { background: transparent; color: var(--blue); border: 1.5px solid var(--blue); }
+.btn-outline:hover   { background: var(--blue-pale); }
+.btn-sm { padding: 6px 13px; font-size: 12.5px; }
+.btn-lg { padding: 11px 24px; font-size: 15px; }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+
+/* Status pills */
+.status-pill {
+  display: inline-flex; align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.status-done     { background: var(--green-pale);  color: var(--green);  }
+.status-upcoming { background: var(--blue-pale);   color: var(--blue);   }
+.status-warn     { background: var(--amber-pale);  color: var(--amber);  }
+.status-past     { background: var(--gray-100);    color: var(--gray-500); }
+.status-overdue  { background: var(--red-pale);    color: var(--red);    }
+
+/* Badges */
+.badge-ng   { background: var(--gray-200); color: var(--gray-500); font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 4px; margin-left: 6px; }
+.badge-late { background: var(--red-pale); color: var(--red); font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 4px; margin-left: 6px; }
+
+/* Progress bar */
+.progress-bar-wrap {
+  background: var(--gray-100);
+  border-radius: 999px;
+  height: 8px;
+  overflow: hidden;
+}
+.progress-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--blue);
+  transition: width .5s ease;
+}
+.progress-bar-fill.green  { background: var(--green); }
+.progress-bar-fill.amber  { background: var(--amber); }
+.progress-bar-fill.red    { background: var(--red);   }
+
+/* Word count */
+.word-count-bar {
+  margin-top: 8px;
+  font-size: 12.5px;
+}
+.word-count-ok     { color: var(--green); }
+.word-count-short  { color: var(--amber); }
+.word-count-over   { color: var(--red);   }
+
+/* Textareas */
+.editor-textarea {
+  width: 100%;
+  min-height: 260px;
+  padding: 14px;
+  border: 1.5px solid var(--gray-200);
+  border-radius: var(--radius);
+  font-size: 14px;
+  line-height: 1.7;
+  resize: vertical;
+  transition: border-color var(--transition);
+  color: var(--text);
+}
+.editor-textarea:focus { outline: none; border-color: var(--blue-light); }
+
+.input-field {
+  width: 100%;
+  padding: 9px 13px;
+  border: 1.5px solid var(--gray-200);
+  border-radius: var(--radius);
+  font-size: 14px;
+  transition: border-color var(--transition);
+  color: var(--text);
+}
+.input-field:focus { outline: none; border-color: var(--blue-light); }
+
+/* AI response box */
+.ai-response {
+  background: var(--blue-pale);
+  border: 1.5px solid #bfdbfe;
+  border-radius: var(--radius);
+  padding: 16px;
+  font-size: 14px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  min-height: 60px;
+  margin-top: 14px;
+}
+.ai-response.loading::after {
+  content: '▋';
+  animation: blink .7s infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+/* Form labels */
+.form-label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--gray-700);
+  margin-bottom: 5px;
+}
+.form-group { margin-bottom: 18px; }
+.form-hint  { font-size: 11.5px; color: var(--text-muted); margin-top: 4px; }
+
+/* Toggle (checkbox) */
+.toggle-label { display: inline-flex; align-items: center; cursor: pointer; }
+.toggle-label input { position: absolute; opacity: 0; width: 0; height: 0; }
+.toggle-track {
+  width: 36px; height: 20px;
+  background: var(--gray-300);
+  border-radius: 999px;
+  position: relative;
+  transition: background var(--transition);
+}
+.toggle-label input:checked + .toggle-track { background: var(--blue); }
+.toggle-thumb {
+  width: 14px; height: 14px;
+  background: #fff;
+  border-radius: 50%;
+  position: absolute;
+  top: 3px; left: 3px;
+  transition: transform var(--transition);
+  box-shadow: 0 1px 3px rgba(0,0,0,.2);
+}
+.toggle-label input:checked + .toggle-track .toggle-thumb { transform: translateX(16px); }
+
+/* Table */
+.table-wrap { overflow-x: auto; }
+.deadline-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+.deadline-table th {
+  padding: 10px 16px;
+  text-align: left;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--gray-500);
+  background: var(--gray-50);
+  border-bottom: 1px solid var(--gray-200);
+}
+.deadline-table td {
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--gray-100);
+  vertical-align: middle;
+}
+.deadline-table tr:last-child td { border-bottom: none; }
+.row-warn  td { background: #fffbeb; }
+.row-done  td { background: #f0fdf4; }
+.row-done td:first-child { text-decoration: line-through; opacity: .6; }
+.grade-pill {
+  display: inline-block;
+  padding: 1px 8px;
+  background: var(--blue-pale);
+  color: var(--blue);
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  margin-right: 4px;
+}
+.grade-select {
+  padding: 3px 6px;
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius);
+  font-size: 12px;
+  background: #fff;
+  color: var(--text);
+}
+
+/* Attendance */
+.attendance-row { display: flex; gap: 24px; padding: 16px 20px; }
+.att-block { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.att-num   { font-size: 36px; font-weight: 800; color: var(--gray-900); line-height: 1; }
+.att-lbl   { font-size: 11.5px; color: var(--text-muted); text-align: center; }
+.att-controls { display: flex; gap: 6px; margin-top: 4px; }
+.att-controls button {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: var(--gray-100);
+  border: 1px solid var(--gray-200);
+  font-size: 16px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--gray-700);
+  transition: all var(--transition);
+}
+.att-controls button:hover { background: var(--blue); color: #fff; border-color: var(--blue); }
+.att-penalty {
+  padding: 10px 20px;
+  font-size: 13px;
+  color: var(--text-muted);
+  border-top: 1px solid var(--gray-100);
+}
+.att-penalty.penalty-active { color: var(--red); font-weight: 600; }
+
+/* Upgrade full view */
+.upgrade-item-full {
+  display: flex; align-items: flex-start; gap: 8px;
+  padding: 8px 20px;
+  font-size: 13px;
+  border-bottom: 1px solid var(--gray-100);
+  transition: background var(--transition);
+}
+.upgrade-item-full:last-of-type { border-bottom: none; }
+.upgrade-item-full.ok { color: var(--green);  background: var(--green-pale); }
+.upgrade-item-full.no { color: var(--gray-700); }
+.upgrade-item-full:hover { background: var(--gray-50); }
+.upgrade-item-full.ok:hover { background: #dcfce7; }
+
+/* Rules list */
+.rules-list {
+  padding: 16px 20px 16px 36px;
+  font-size: 13.5px;
+  line-height: 1.9;
+  color: var(--gray-700);
+}
+.rules-list li { margin-bottom: 2px; }
+
+/* Legend */
+.legend { display: flex; align-items: center; gap: 6px; font-weight: 400; }
+
+/* ═══ DASHBOARD ══════════════════════════════════════════════════ */
+.stat-card {
+  background: #fff;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.stat-card-icon {
+  width: 40px; height: 40px;
+  border-radius: var(--radius);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  margin-bottom: 4px;
+}
+.stat-card-value { font-size: 28px; font-weight: 800; line-height: 1; }
+.stat-card-label { font-size: 13px; color: var(--text-muted); }
+
+.countdown-card {
+  background: #fff;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: 16px 20px;
+  border-left: 4px solid var(--blue);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  transition: box-shadow var(--transition);
+}
+.countdown-card:hover { box-shadow: var(--shadow-md); }
+.countdown-card.warn  { border-color: var(--amber); }
+.countdown-card.past  { border-color: var(--gray-300); opacity: .65; }
+.countdown-card.done  { border-color: var(--green); }
+.countdown-name { font-size: 14px; font-weight: 600; }
+.countdown-date { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+.countdown-timer { text-align: right; flex-shrink: 0; }
+.countdown-days  { font-size: 22px; font-weight: 800; line-height: 1; }
+.countdown-unit  { font-size: 11px; color: var(--text-muted); }
+.countdown-days.warn { color: var(--amber); }
+.countdown-days.past { color: var(--gray-400); }
+.countdown-days.done { color: var(--green); }
+
+/* ═══ REPORT ══════════════════════════════════════════════════════ */
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin-bottom: 28px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+.step-item {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  flex-shrink: 0;
+}
+.step-dot {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--gray-200);
+  color: var(--gray-500);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700;
+  flex-shrink: 0;
+  transition: all var(--transition);
+  position: relative;
+  z-index: 1;
+}
+.step-dot.done    { background: var(--green);  color: #fff; }
+.step-dot.active  { background: var(--blue);   color: #fff; box-shadow: 0 0 0 4px #bfdbfe; }
+.step-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin: 0 4px;
+  white-space: nowrap;
+}
+.step-label.active { color: var(--blue); font-weight: 600; }
+.step-connector {
+  width: 32px; height: 2px;
+  background: var(--gray-200);
+  flex-shrink: 0;
+}
+.step-connector.done { background: var(--green); }
+
+.source-card {
+  border: 1.5px solid var(--gray-200);
+  border-radius: var(--radius);
+  padding: 14px;
+  margin-bottom: 10px;
+  background: var(--gray-50);
+}
+.source-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.source-apa { font-size: 13px; color: var(--gray-700); line-height: 1.5; }
+.continuity-warn {
+  background: var(--amber-pale);
+  border: 1.5px solid #fcd34d;
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  font-size: 13px;
+  color: #92400e;
+  margin-bottom: 14px;
+}
+.continuity-ok {
+  background: var(--green-pale);
+  border: 1.5px solid #86efac;
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  font-size: 13px;
+  color: #166534;
+  margin-bottom: 14px;
+}
+
+/* APA formatter */
+.apa-form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.apa-result {
+  background: var(--navy);
+  color: #e2e8f0;
+  border-radius: var(--radius);
+  padding: 16px;
+  font-size: 14px;
+  line-height: 1.7;
+  font-family: 'Georgia', serif;
+  margin-top: 14px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.apa-result .apa-copy-btn {
+  display: block;
+  margin-top: 10px;
+  background: rgba(255,255,255,.1);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  padding: 6px 14px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background var(--transition);
+}
+.apa-result .apa-copy-btn:hover { background: rgba(255,255,255,.2); }
+
+/* ═══ EXAM ════════════════════════════════════════════════════════ */
+.quiz-option {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 13px 16px;
+  border: 2px solid var(--gray-200);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all var(--transition);
+  font-size: 14px;
+  margin-bottom: 8px;
+  background: #fff;
+}
+.quiz-option:hover:not(.disabled) { border-color: var(--blue-light); background: var(--blue-pale); }
+.quiz-option.selected  { border-color: var(--blue); background: var(--blue-pale); }
+.quiz-option.correct   { border-color: var(--green); background: var(--green-pale); }
+.quiz-option.incorrect { border-color: var(--red);   background: var(--red-pale); }
+.quiz-option.disabled  { cursor: default; }
+.option-letter {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  background: var(--gray-100);
+  border: 2px solid var(--gray-300);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.quiz-option.selected  .option-letter { background: var(--blue);  border-color: var(--blue);  color: #fff; }
+.quiz-option.correct   .option-letter { background: var(--green); border-color: var(--green); color: #fff; }
+.quiz-option.incorrect .option-letter { background: var(--red);   border-color: var(--red);   color: #fff; }
+
+.quiz-question {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+  margin-bottom: 16px;
+  color: var(--gray-900);
+}
+.quiz-passage {
+  background: var(--gray-50);
+  border-left: 3px solid var(--blue);
+  padding: 14px 16px;
+  font-size: 13.5px;
+  line-height: 1.7;
+  margin-bottom: 18px;
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-style: italic;
+  color: var(--gray-700);
+}
+.quiz-progress-bar { height: 4px; background: var(--gray-200); border-radius: 999px; margin-bottom: 20px; overflow: hidden; }
+.quiz-progress-fill { height: 100%; background: var(--blue); border-radius: 999px; transition: width .4s ease; }
+.quiz-counter { font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
+.quiz-explanation {
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  font-size: 13px;
+  margin-top: 12px;
+  line-height: 1.6;
+}
+.quiz-explanation.correct   { background: var(--green-pale); color: #166534; border: 1px solid #86efac; }
+.quiz-explanation.incorrect { background: var(--red-pale);   color: #991b1b; border: 1px solid #fca5a5; }
+
+.score-ring-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 24px; }
+.score-ring {
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  background: conic-gradient(var(--blue) var(--pct), var(--gray-100) 0);
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+}
+.score-ring::before {
+  content: '';
+  width: 90px; height: 90px;
+  background: #fff;
+  border-radius: 50%;
+  position: absolute;
+}
+.score-ring-text { position: relative; z-index: 1; font-size: 22px; font-weight: 800; }
+.score-label { font-size: 13px; color: var(--text-muted); }
+
+/* ═══ JOBS ════════════════════════════════════════════════════════ */
+.job-tabs { display: flex; gap: 4px; margin-bottom: 20px; border-bottom: 2px solid var(--gray-200); padding-bottom: 0; }
+.job-tab {
+  padding: 9px 18px;
+  font-size: 13.5px; font-weight: 600;
+  color: var(--text-muted);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  transition: all var(--transition);
+}
+.job-tab:hover  { color: var(--blue); }
+.job-tab.active { color: var(--blue); border-bottom-color: var(--blue); }
+
+.resume-preview {
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius);
+  padding: 32px 40px;
+  font-family: 'Georgia', serif;
+  font-size: 13px;
+  line-height: 1.6;
+  min-height: 200px;
+  background: #fff;
+  box-shadow: var(--shadow-lg);
+  max-width: 720px;
+}
+.resume-name { font-size: 22px; font-weight: 700; text-align: center; margin-bottom: 4px; font-family: inherit; }
+.resume-contact { text-align: center; font-size: 12px; color: var(--gray-500); margin-bottom: 18px; }
+.resume-section-head {
+  font-size: 13px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .07em;
+  border-bottom: 1.5px solid var(--gray-900);
+  padding-bottom: 3px; margin: 16px 0 8px;
+}
+.resume-entry { margin-bottom: 10px; }
+.resume-entry-head { display: flex; justify-content: space-between; font-weight: 700; font-size: 13px; }
+.resume-entry-sub  { color: var(--gray-500); font-size: 12px; font-style: italic; }
+.resume-entry ul   { padding-left: 18px; margin-top: 4px; }
+.resume-entry li   { font-size: 12.5px; margin-bottom: 2px; }
+
+.email-template-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 12px 16px;
+  border: 1.5px solid var(--gray-200);
+  border-radius: var(--radius);
+  margin-bottom: 8px;
+  background: #fff;
+  transition: all var(--transition);
+  font-size: 13.5px;
+}
+.email-template-btn:hover { border-color: var(--blue); background: var(--blue-pale); }
+.email-preview {
+  background: var(--gray-50);
+  border: 1.5px solid var(--gray-200);
+  border-radius: var(--radius);
+  padding: 16px;
+  font-size: 13.5px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  font-family: 'Courier New', monospace;
+}
+
+/* ═══ UTILITIES ══════════════════════════════════════════════════ */
+.mt-4  { margin-top:  4px; }
+.mt-8  { margin-top:  8px; }
+.mt-12 { margin-top: 12px; }
+.mt-16 { margin-top: 16px; }
+.mt-20 { margin-top: 20px; }
+.mt-24 { margin-top: 24px; }
+.mb-12 { margin-bottom: 12px; }
+.mb-16 { margin-bottom: 16px; }
+.mb-20 { margin-bottom: 20px; }
+.flex  { display: flex; }
+.flex-col { flex-direction: column; }
+.items-center { align-items: center; }
+.items-start  { align-items: flex-start; }
+.justify-between { justify-content: space-between; }
+.gap-8  { gap: 8px; }
+.gap-12 { gap: 12px; }
+.gap-16 { gap: 16px; }
+.gap-20 { gap: 20px; }
+.font-bold    { font-weight: 700; }
+.text-sm      { font-size: 12.5px; }
+.text-muted   { color: var(--text-muted); }
+.text-green   { color: var(--green); }
+.text-red     { color: var(--red); }
+.text-amber   { color: var(--amber); }
+.text-blue    { color: var(--blue); }
+.text-center  { text-align: center; }
+.w-full       { width: 100%; }
+.divider { border: none; border-top: 1px solid var(--gray-100); margin: 20px 0; }
+.tag {
+  display: inline-flex;
+  padding: 3px 10px;
+  background: var(--blue-pale);
+  color: var(--blue);
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,.45);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 999;
+  padding: 20px;
+}
+.modal-box {
+  background: #fff;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  max-width: 600px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+.modal-head {
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid var(--gray-100);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.modal-head h3 { font-size: 16px; font-weight: 700; }
+.modal-close {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  background: var(--gray-100);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  transition: background var(--transition);
+}
+.modal-close:hover { background: var(--gray-200); }
+.modal-body { padding: 20px 24px 24px; }
+
+/* Inline alert */
+.alert {
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  font-size: 13px;
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+.alert-info    { background: var(--blue-pale);  color: #1e40af; border: 1px solid #bfdbfe; }
+.alert-warn    { background: var(--amber-pale); color: #92400e; border: 1px solid #fcd34d; }
+.alert-success { background: var(--green-pale); color: #166534; border: 1px solid #86efac; }
+.alert-danger  { background: var(--red-pale);   color: #991b1b; border: 1px solid #fca5a5; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--gray-300); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--gray-400); }
+
+/* ═══ RESPONSIVE ══════════════════════════════════════════════════ */
+@media (max-width: 768px) {
+  #sidebar { width: 200px; min-width: 200px; }
+  :root { --sidebar-w: 200px; }
+  .section { padding: 20px 16px; }
+  .apa-form { grid-template-columns: 1fr; }
+}
+
+</style>
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ═══════════════════════════════════ SIDEBAR ═══════════════════════════════════ -->
+  <aside id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo-mark">214</div>
+      <div>
+        <div class="logo-title">ENGL 214</div>
+        <div class="logo-sub">KFUPM · T252</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <button class="nav-item active" data-section="dashboard" onclick="App.navigate('dashboard')">
+        <svg viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
+        Dashboard
+      </button>
+      <button class="nav-item" data-section="report" onclick="App.navigate('report')">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11z"/></svg>
+        Report Writing
+      </button>
+      <button class="nav-item" data-section="exam" onclick="App.navigate('exam')">
+        <svg viewBox="0 0 24 24"><path d="M9 11H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2zm2-7h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V9h14v11z"/></svg>
+        Exam Prep
+      </button>
+      <button class="nav-item" data-section="jobs" onclick="App.navigate('jobs')">
+        <svg viewBox="0 0 24 24"><path d="M20 6h-2.18c.07-.44.18-.88.18-1.34A4.66 4.66 0 0 0 13.34 0c-1.3 0-2.43.52-3.27 1.35L9 2.46 7.93 1.35A4.6 4.6 0 0 0 4.66 0 4.66 4.66 0 0 0 0 4.66c0 .46.11.9.18 1.34H0v14h24V6h-4zm-10.7 0c-.31-.58-.5-1.23-.5-1.94a2.94 2.94 0 0 1 5.88 0c0 .71-.19 1.36-.5 1.94H9.3zM4.66 2a2.66 2.66 0 0 1 1.88.78l2.09 2.09C8.2 5.28 7.77 6 7.2 6H2.08A2.66 2.66 0 0 1 4.66 2zm16.76 16H2.58v-10h18.84v10z"/></svg>
+        Job Skills
+      </button>
+      <button class="nav-item" data-section="deadlines" onclick="App.navigate('deadlines')">
+        <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm4.24 16L11 13.84V7h2v6.1l4.72 2.84-.73 1.06z"/></svg>
+        Deadlines
+      </button>
+    </nav>
+
+    <!-- Upgrade eligibility — always visible -->
+    <div class="upgrade-panel" id="upgrade-panel">
+      <div class="upgrade-title">
+        <svg viewBox="0 0 24 24" width="14" height="14"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"/></svg>
+        Upgrade Eligibility
+      </div>
+      <div id="upgrade-checklist"></div>
+    </div>
+
+    <!-- API key -->
+    <div class="api-panel">
+      <label class="api-label">Anthropic API Key</label>
+      <div class="api-input-row">
+        <input type="password" id="api-key-input" placeholder="sk-ant-..." oninput="App.setApiKey(this.value)">
+        <span id="api-status" class="api-dot red"></span>
+      </div>
+      <div class="api-hint">Powers AI writing assistant</div>
+    </div>
+  </aside>
+
+  <!-- ═══════════════════════════════════ MAIN ═══════════════════════════════════ -->
+  <main id="main-content">
+
+    <section id="section-dashboard"  class="section active"></section>
+    <section id="section-report"     class="section"></section>
+    <section id="section-exam"       class="section"></section>
+    <section id="section-jobs"       class="section"></section>
+    <section id="section-deadlines"  class="section"></section>
+
+  </main>
+</div>
+
+<!-- ═══════════════════════════════════ GLOBAL APP ══════════════════════════════ -->
+<script>
+'use strict';
+
+/* ─────────────────────────── COURSE DATA ─────────────────────────── */
+const COURSE = {
+  latePenaltyPerDay: 5,        // % per day
+  maxLateDays: 7,              // after this → F
+  plagiarismThreshold: 5,      // % similarity to start worrying
+  reportWordMin: 1600,
+  reportWordMax: 1900,
+  model: 'claude-sonnet-4-5',  // Anthropic model
+
+  assignments: [
+    // id, label, date (YYYY-MM-DD), weight (%), graded, section
+    { id: 'report_title',    label: 'Report Title',                     date: '2026-01-29', weight: 1,  graded: true,  section: 'report'    },
+    { id: 'source_notes_1',  label: 'Source Notes 1',                   date: '2026-02-05', weight: 2,  graded: true,  section: 'report'    },
+    { id: 'progress_report', label: 'Progress Report',                  date: '2026-02-10', weight: 5,  graded: true,  section: 'report'    },
+    { id: 'writing_test',    label: 'In-Class Writing Test',            date: '2026-02-17', weight: 10, graded: true,  section: 'report'    },
+    { id: 'source_notes_2',  label: 'Source Notes 2',                   date: '2026-02-24', weight: 2,  graded: true,  section: 'report'    },
+    { id: 'midterm',         label: 'Midterm Exam',                     date: '2026-03-03', weight: 15, graded: true,  section: 'exam'      },
+    { id: 'draft_1',         label: 'Report Draft 1',                   date: '2026-03-10', weight: 10, graded: true,  section: 'report'    },
+    { id: 'draft_2',         label: 'Report Draft 2 (NG)',              date: '2026-04-07', weight: 0,  graded: false, section: 'report'    },
+    { id: 'job_skills',      label: 'Job Ad + Cover Letter + Résumé',   date: '2026-04-16', weight: 10, graded: true,  section: 'jobs'      },
+    { id: 'draft_3',         label: 'Report Draft 3',                   date: '2026-04-23', weight: 10, graded: true,  section: 'report'    },
+    { id: 'presentation',    label: 'Report Presentation',              date: '2026-04-26', weight: 20, graded: true,  section: 'report'    },
+    { id: 'final_exam',      label: 'Final Exam',                       date: '2026-05-12', weight: 15, graded: true,  section: 'exam'      },
+  ],
+
+  upgradeRules: [
+    { id: 'absences',      label: 'Fewer than 4 unexcused absences'                        },
+    { id: 'min_grade',     label: 'Overall course grade of at least D (60%)'               },
+    { id: 'all_graded',    label: 'All graded assignments submitted'                        },
+    { id: 'on_time',       label: 'All assignments submitted on time'                       },
+    { id: 'no_plagiarism', label: 'No academic dishonesty penalties'                        },
+    { id: 'video',         label: 'Video recording submitted before deadline'               },
+    { id: 'no_asking',     label: 'Did NOT ask instructor/coordinator about upgrade status' },
+  ],
+
+  attendancePenalties: [
+    { absences: '1–3', penalty: 0,  note: 'None' },
+    { absences: '4',   penalty: -1, note: '−1%; ineligible for upgrade' },
+    { absences: '5',   penalty: -2, note: '−2%; ineligible for upgrade' },
+    { absences: '6',   penalty: -3, note: '−3%; ineligible for upgrade' },
+    { absences: '7',   penalty: -4, note: '−4%; ineligible for upgrade' },
+    { absences: '8',   penalty: -5, note: '−5%; ineligible for upgrade' },
+    { absences: '9',   penalty: -6, note: '−6%; ineligible for upgrade' },
+    { absences: '10+', penalty: 0,  note: 'DN grade' },
+  ],
+
+  gradeBoundaries: [
+    { letter: 'A+', min: 95 }, { letter: 'A', min: 90 },
+    { letter: 'B+', min: 85 }, { letter: 'B', min: 80 },
+    { letter: 'C+', min: 75 }, { letter: 'C', min: 70 },
+    { letter: 'D+', min: 65 }, { letter: 'D', min: 60 },
+    { letter: 'F',  min: 0  },
+  ],
+
+  continuityRules: [
+    'Cite the same sources from Source Notes in your In-Class Drafts.',
+    'In-Class Drafts must be typed as-is into Draft 1 & 2 (only spelling/punctuation fixes allowed).',
+    'At least 2 of 4 Source Notes sources must appear in Draft 3.',
+    'Presentation must not introduce content absent from Draft 3.',
+  ],
+
+  csTopics: [
+    'Cybersecurity threats and mitigation strategies',
+    'Artificial intelligence and machine learning adoption',
+    'Cloud computing security and reliability',
+    'Software piracy and digital rights management',
+    'Malware and ransomware: causes and solutions',
+    'Data privacy and surveillance technologies',
+    'Internet of Things (IoT) security vulnerabilities',
+    'Quantum computing: opportunities and challenges',
+    'Generative AI: ethical risks and governance',
+    'Open-source software: risks and benefits',
+    'Social media misinformation and platform accountability',
+    'Blockchain technology in supply chain management',
+    'Remote work cybersecurity challenges',
+    'E-waste and environmental impact of computing',
+    'Algorithmic bias in AI decision systems',
+  ],
+};
+
+/* ─────────────────────────── DEFAULT STATE ─────────────────────────── */
+const DEFAULT_STATE = {
+  apiKey: '',
+  absences: 0,
+  lates: 0,
+
+  assignments: Object.fromEntries(
+    COURSE.assignments.map(a => [a.id, { done: false, late: false, letterGrade: null }])
+  ),
+
+  upgrade: Object.fromEntries(
+    COURSE.upgradeRules.map(r => [r.id, r.id === 'no_asking'])   // 'no_asking' defaults true
+  ),
+
+  report: {
+    title: '',
+    topic: '',
+    majorFocus: 'Computer Science / IT',
+    sources: [],                // [{id, apa, summary, notes}]
+    outline: '',
+    abstract: '',
+    draft1: '',
+    draft2: '',
+    draft3: '',
+    step: 0,                    // 0=topic, 1=outline, 2=abstract, 3=draft1, 4=draft2, 5=draft3
+    draft1Sources: [],          // source ids used — for continuity check
+    draft3Sources: [],
+  },
+
+  exam: {
+    midterm: { scores: [], lastAttempt: null },
+    final:   { scores: [], lastAttempt: null },
+  },
+
+  jobs: {
+    coverLetter: '',
+    resume: '',
+    jobAdText: '',
+    jobAdAnalysis: '',
+    emailDrafts: [],
+  },
+};
+
+/* ─────────────────────────── APP CORE ─────────────────────────── */
+const App = (() => {
+  let state = {};
+  let currentSection = 'dashboard';
+
+  /* ── persistence ── */
+  function load() {
+    try {
+      const saved = localStorage.getItem('engl214_state');
+      state = saved ? deepMerge(structuredClone(DEFAULT_STATE), JSON.parse(saved)) : structuredClone(DEFAULT_STATE);
+    } catch {
+      state = structuredClone(DEFAULT_STATE);
+    }
+  }
+
+  function save() {
+    try { localStorage.setItem('engl214_state', JSON.stringify(state)); } catch {}
+  }
+
+  function deepMerge(target, source) {
+    for (const key of Object.keys(source)) {
+      if (source[key] && typeof source[key] === 'object' && !Array.isArray(source[key])) {
+        if (!target[key] || typeof target[key] !== 'object') target[key] = {};
+        deepMerge(target[key], source[key]);
+      } else {
+        target[key] = source[key];
+      }
+    }
+    return target;
+  }
+
+  /* ── navigation ── */
+  function navigate(section) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+    document.getElementById('section-' + section).classList.add('active');
+    document.querySelector(`[data-section="${section}"]`).classList.add('active');
+    currentSection = section;
+
+    // Delegate render to module
+    const renders = {
+      dashboard: window.dashboard,
+      report:    window.report,
+      exam:      window.exam,
+      jobs:      window.jobs,
+      deadlines,
+    };
+    if (renders[section]?.render) renders[section].render();
+  }
+
+  /* ── api key ── */
+  function setApiKey(val) {
+    state.apiKey = val.trim();
+    save();
+    updateApiStatus();
+  }
+
+  function updateApiStatus() {
+    const dot = document.getElementById('api-status');
+    if (dot) dot.className = 'api-dot ' + (state.apiKey ? 'green' : 'red');
+  }
+
+  /* ── upgrade checklist ── */
+  function renderUpgradePanel() {
+    const el = document.getElementById('upgrade-checklist');
+    if (!el) return;
+
+    // Auto-compute some upgrade criteria from state
+    const s = state;
+    const absOk    = (s.absences + Math.floor(s.lates / 3)) < 4;
+    const allDone  = COURSE.assignments.filter(a => a.graded).every(a => s.assignments[a.id]?.done);
+    const onTime   = COURSE.assignments.filter(a => a.graded).every(a => !s.assignments[a.id]?.late);
+    const noPlagi  = s.upgrade.no_plagiarism;
+    const videoOk  = s.upgrade.video;
+    const noAsking = s.upgrade.no_asking;
+
+    s.upgrade.absences = absOk;
+    s.upgrade.all_graded = allDone;
+    s.upgrade.on_time = onTime;
+
+    const checks = [
+      [absOk,              'absences',      `< 4 absences (${s.absences} now)`],
+      [s.upgrade.min_grade,'min_grade',     'Grade ≥ D (60%)'],
+      [allDone,            'all_graded',    'All assignments done'],
+      [onTime,             'on_time',       'All on time'],
+      [noPlagi,            'no_plagiarism', 'No plagiarism penalty'],
+      [videoOk,            'video',         'Video recording submitted'],
+      [noAsking,           'no_asking',     "Didn't ask about upgrade"],
+    ];
+
+    const allMet = checks.every(([v]) => v);
+    el.innerHTML = checks.map(([ok, id, lbl]) =>
+      `<div class="upgrade-item ${ok ? 'ok' : 'no'}" onclick="App.toggleUpgrade('${id}')">
+        <span class="upgrade-icon">${ok ? '✓' : '✗'}</span>
+        <span>${lbl}</span>
+      </div>`
+    ).join('') +
+    `<div class="upgrade-result ${allMet ? 'eligible' : 'ineligible'}">
+      ${allMet ? '★ Eligible for +2% upgrade' : 'Not yet eligible'}
+    </div>`;
+  }
+
+  function toggleUpgrade(id) {
+    // Only toggle manually-controlled ones
+    const manual = ['no_plagiarism', 'video', 'no_asking', 'min_grade'];
+    if (manual.includes(id)) {
+      state.upgrade[id] = !state.upgrade[id];
+      save();
+      renderUpgradePanel();
+    }
+  }
+
+  /* ── assignment helpers ── */
+  function markDone(id, done) {
+    if (state.assignments[id]) {
+      state.assignments[id].done = done;
+      // Check if late
+      const a = COURSE.assignments.find(x => x.id === id);
+      if (a && done) {
+        const due = new Date(a.date);
+        const now = new Date();
+        state.assignments[id].late = now > due;
+      }
+      save();
+      renderUpgradePanel();
+    }
+  }
+
+  function setLetterGrade(id, grade) {
+    if (state.assignments[id]) {
+      state.assignments[id].letterGrade = grade;
+      save();
+    }
+  }
+
+  /* ── AI call ── */
+  async function callAI(messages, onChunk) {
+    if (!state.apiKey) throw new Error('No API key. Enter your Anthropic API key in the sidebar.');
+
+    const resp = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {
+        'x-api-key': state.apiKey,
+        'anthropic-version': '2023-06-01',
+        'content-type': 'application/json',
+        'anthropic-dangerous-direct-browser-access': 'true',
+      },
+      body: JSON.stringify({
+        model: COURSE.model,
+        max_tokens: 2048,
+        stream: !!onChunk,
+        system: `You are an academic writing assistant for ENGL 214: Academic and Professional Communication at KFUPM.
+The student's major is Computer Science / IT.
+The course requires APA 7th edition citations. Reports must be 1,600–1,900 words, problem-solution format.
+Be concise, constructive, and academic in tone.`,
+        messages,
+      }),
+    });
+
+    if (!resp.ok) {
+      const err = await resp.json().catch(() => ({}));
+      throw new Error(err.error?.message || `API error ${resp.status}`);
+    }
+
+    if (onChunk) {
+      // Stream
+      const reader = resp.body.getReader();
+      const decoder = new TextDecoder();
+      let full = '';
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        const lines = decoder.decode(value).split('\n');
+        for (const line of lines) {
+          if (!line.startsWith('data: ')) continue;
+          const data = line.slice(6);
+          if (data === '[DONE]') continue;
+          try {
+            const ev = JSON.parse(data);
+            const chunk = ev.delta?.text || '';
+            if (chunk) { full += chunk; onChunk(full); }
+          } catch {}
+        }
+      }
+      return full;
+    } else {
+      const data = await resp.json();
+      return data.content[0].text;
+    }
+  }
+
+  /* ── utilities ── */
+  function getState()    { return state; }
+  function getSection()  { return currentSection; }
+
+  function daysUntil(dateStr) {
+    const now  = new Date(); now.setHours(0, 0, 0, 0);
+    const due  = new Date(dateStr); due.setHours(0, 0, 0, 0);
+    return Math.round((due - now) / 86400000);
+  }
+
+  function letterGrade(pct) {
+    for (const { letter, min } of COURSE.gradeBoundaries)
+      if (pct >= min) return letter;
+    return 'F';
+  }
+
+  function wordCount(text) {
+    return text ? text.trim().split(/\s+/).filter(Boolean).length : 0;
+  }
+
+  /* ── init ── */
+  function init() {
+    load();
+
+    // Restore API key input
+    const ki = document.getElementById('api-key-input');
+    if (ki && state.apiKey) ki.value = state.apiKey;
+    updateApiStatus();
+
+    renderUpgradePanel();
+    navigate('dashboard');
+  }
+
+  return {
+    init, navigate, save, load,
+    getState, getSection,
+    setApiKey, updateApiStatus,
+    markDone, setLetterGrade,
+    toggleUpgrade, renderUpgradePanel,
+    callAI,
+    daysUntil, letterGrade, wordCount,
+  };
+})();
+
+/* ─────────────────────────── SECTION PLACEHOLDERS ─────────────────────────── */
+// Each module (dashboard.js, report.js, exam.js, jobs.js) exposes:
+//   window.dashboard, window.report, window.exam, window.jobs
+// A thin "deadlines" module is defined inline here since it shares state closely.
+
+const deadlines = {
+  render() {
+    const el = document.getElementById('section-deadlines');
+    if (!el) return;
+    // Delegate to dashboard module which also owns the deadline view
+    el.innerHTML = buildDeadlineView();
+  }
+};
+
+function buildDeadlineView() {
+  const s = App.getState();
+  const now = new Date(); now.setHours(0,0,0,0);
+
+  const rows = COURSE.assignments.map(a => {
+    const d     = App.daysUntil(a.date);
+    const done  = s.assignments[a.id]?.done;
+    const late  = s.assignments[a.id]?.late;
+    const grade = s.assignments[a.id]?.letterGrade;
+    const abs   = d < 0;
+    const warn  = !done && d >= 0 && d <= 3;
+    const statusClass = done ? 'status-done' : abs ? 'status-past' : warn ? 'status-warn' : 'status-upcoming';
+    const statusLabel = done ? 'Done' : abs ? 'Past' : warn ? `${d}d left!` : `${d} days`;
+
+    return `
+    <tr class="${warn ? 'row-warn' : ''} ${done ? 'row-done' : ''}">
+      <td>
+        <strong>${a.label}</strong>
+        ${!a.graded ? '<span class="badge-ng">NG</span>' : ''}
+        ${late && !done ? '<span class="badge-late">LATE</span>' : ''}
+      </td>
+      <td>${new Date(a.date).toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric'})}</td>
+      <td>${a.weight > 0 ? a.weight + '%' : '—'}</td>
+      <td><span class="status-pill ${statusClass}">${statusLabel}</span></td>
+      <td>
+        ${grade ? `<span class="grade-pill">${grade}</span>` : ''}
+        ${a.graded ? `<select class="grade-select" onchange="App.setLetterGrade('${a.id}',this.value)" title="Set grade">
+          <option value="">Grade…</option>
+          ${['A+','A','B+','B','C+','C','D+','D','F'].map(g=>`<option${grade===g?' selected':''}>${g}</option>`).join('')}
+        </select>` : ''}
+      </td>
+      <td>
+        <label class="toggle-label">
+          <input type="checkbox" ${done?'checked':''} onchange="App.markDone('${a.id}',this.checked);deadlines.render();if(window.dashboard)dashboard.render();">
+          <span class="toggle-track"><span class="toggle-thumb"></span></span>
+        </label>
+      </td>
+    </tr>`;
+  }).join('');
+
+  // Upgrade eligibility section
+  const upg = s.upgrade;
+  const upgAll = Object.values(upg).every(Boolean);
+
+  // Attendance summary
+  const effAbs = s.absences + Math.floor(s.lates / 3);
+  const penaltyRow = COURSE.attendancePenalties.find(p => {
+    if (p.absences === '10+') return effAbs >= 10;
+    if (p.absences.includes('–')) {
+      const [lo, hi] = p.absences.split('–').map(Number);
+      return effAbs >= lo && effAbs <= hi;
+    }
+    return effAbs === Number(p.absences);
+  });
+
+  return `
+  <div class="page-header">
+    <h1>Deadline Tracker</h1>
+    <p>Full semester schedule · Mark assignments complete · Track upgrade eligibility</p>
+  </div>
+
+  <div class="card-grid-2">
+
+    <div class="card">
+      <div class="card-head">Attendance</div>
+      <div class="attendance-row">
+        <div class="att-block">
+          <span class="att-num" id="abs-display">${s.absences}</span>
+          <span class="att-lbl">Absences</span>
+          <div class="att-controls">
+            <button onclick="changeAtt('absences',-1)">−</button>
+            <button onclick="changeAtt('absences',1)">+</button>
+          </div>
+        </div>
+        <div class="att-block">
+          <span class="att-num" id="late-display">${s.lates}</span>
+          <span class="att-lbl">Lates (3 = 1 absence)</span>
+          <div class="att-controls">
+            <button onclick="changeAtt('lates',-1)">−</button>
+            <button onclick="changeAtt('lates',1)">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="att-penalty ${effAbs >= 4 ? 'penalty-active' : ''}">
+        Effective absences: <strong>${effAbs}</strong> — ${penaltyRow?.note || 'No penalty'}
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">Upgrade Eligibility (+2%)</div>
+      ${COURSE.upgradeRules.map(r => {
+        const ok = s.upgrade[r.id];
+        const manual = ['no_plagiarism','video','no_asking','min_grade'].includes(r.id);
+        return `<div class="upgrade-item-full ${ok?'ok':'no'}" ${manual?`onclick="App.toggleUpgrade('${r.id}');deadlines.render();"`:''} style="${manual?'cursor:pointer':''}">
+          <span>${ok?'✓':'✗'}</span> ${r.label}
+          ${manual ? '<small style="opacity:.6">(click to toggle)</small>' : ''}
+        </div>`;
+      }).join('')}
+      <div class="upgrade-result ${upgAll ? 'eligible' : 'ineligible'}" style="margin-top:10px">
+        ${upgAll ? '★ Eligible for +2% upgrade' : 'Not yet eligible for upgrade'}
+      </div>
+    </div>
+
+  </div>
+
+  <div class="card" style="margin-top:24px">
+    <div class="card-head">
+      Assignment Schedule
+      <span class="legend">
+        <span class="status-pill status-warn">≤3 days</span>
+        <span class="status-pill status-done">Done</span>
+        <span class="status-pill status-past">Past</span>
+      </span>
+    </div>
+    <div class="table-wrap">
+      <table class="deadline-table">
+        <thead><tr><th>Assignment</th><th>Due Date</th><th>Weight</th><th>Status</th><th>Grade</th><th>Done</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:24px">
+    <div class="card-head">Late Penalty Rules</div>
+    <ul class="rules-list">
+      <li>5% deducted per day late (even 15 minutes = 1 day)</li>
+      <li>After 7 days the assignment closes — grade becomes F (0%)</li>
+      <li>No resubmissions accepted after the deadline</li>
+      <li>Official excuse from Student Affairs required within 7 days of returning</li>
+    </ul>
+  </div>
+
+  <div class="card" style="margin-top:24px">
+    <div class="card-head">Continuity Rules (Report)</div>
+    <ul class="rules-list">
+      ${COURSE.continuityRules.map(r => `<li>${r}</li>`).join('')}
+    </ul>
+  </div>`;
+}
+
+window.changeAtt = function(field, delta) {
+  const s = App.getState();
+  s[field] = Math.max(0, (s[field] || 0) + delta);
+  App.save();
+  App.renderUpgradePanel();
+  deadlines.render();
+  if (window.dashboard) dashboard.render();
+};
+
+/* ─────────────────────────── BOOT ─────────────────────────── */
+document.addEventListener('DOMContentLoaded', () => App.init());
+</script>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   dashboard.js — Dashboard & quick overview
+   ═══════════════════════════════════════════════════════════════ */
+'use strict';
+
+window.dashboard = (() => {
+  let timerHandle = null;
+
+  /* ── Compute overall progress ── */
+  function computeProgress() {
+    const s = App.getState();
+    const graded = COURSE.assignments.filter(a => a.graded);
+    const totalWeight = graded.reduce((sum, a) => sum + a.weight, 0); // should be 100
+    const doneWeight  = graded
+      .filter(a => s.assignments[a.id]?.done)
+      .reduce((sum, a) => sum + a.weight, 0);
+    return { done: doneWeight, total: totalWeight, pct: Math.round((doneWeight / totalWeight) * 100) };
+  }
+
+  /* ── Upcoming deadlines (next 5 not done) ── */
+  function getUpcoming() {
+    const s = App.getState();
+    const today = new Date(); today.setHours(0,0,0,0);
+    return COURSE.assignments
+      .filter(a => {
+        const due = new Date(a.date); due.setHours(0,0,0,0);
+        return !s.assignments[a.id]?.done && due >= today;
+      })
+      .slice(0, 6);
+  }
+
+  /* ── Quick action buttons ── */
+  function renderQuickActions() {
+    const actions = [
+      { label: 'Write Report',    icon: '📝', section: 'report',    color: '#2563eb' },
+      { label: 'Exam Prep',       icon: '📚', section: 'exam',      color: '#7c3aed' },
+      { label: 'Job Skills',      icon: '💼', section: 'jobs',      color: '#0891b2' },
+      { label: 'All Deadlines',   icon: '📅', section: 'deadlines', color: '#16a34a' },
+    ];
+    return actions.map(a => `
+      <button class="quick-action-btn" onclick="App.navigate('${a.section}')" style="--qa-color:${a.color}">
+        <span class="qa-icon">${a.icon}</span>
+        <span class="qa-label">${a.label}</span>
+      </button>`).join('');
+  }
+
+  /* ── Stat cards row ── */
+  function renderStats() {
+    const s    = App.getState();
+    const prog = computeProgress();
+    const done = COURSE.assignments.filter(a => s.assignments[a.id]?.done).length;
+    const total= COURSE.assignments.length;
+    const absences = (s.absences || 0) + Math.floor((s.lates || 0) / 3);
+    const upcoming = getUpcoming();
+    const nextDue  = upcoming[0];
+    const daysLeft = nextDue ? App.daysUntil(nextDue.date) : null;
+
+    const absColor = absences >= 4 ? '#dc2626' : absences >= 2 ? '#d97706' : '#16a34a';
+    const progColor= prog.pct >= 70 ? '#16a34a' : prog.pct >= 40 ? '#d97706' : '#2563eb';
+
+    return `
+    <div class="card-grid-4" style="margin-bottom:24px">
+      <div class="stat-card">
+        <div class="stat-card-icon" style="background:#eff6ff">📊</div>
+        <div class="stat-card-value" style="color:${progColor}">${prog.pct}%</div>
+        <div class="stat-card-label">Grade weight complete</div>
+        <div class="progress-bar-wrap" style="margin-top:8px">
+          <div class="progress-bar-fill" style="width:${prog.pct}%;background:${progColor}"></div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-icon" style="background:#f0fdf4">✅</div>
+        <div class="stat-card-value" style="color:#16a34a">${done}<span style="font-size:16px;font-weight:500;color:#64748b"> / ${total}</span></div>
+        <div class="stat-card-label">Assignments completed</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-icon" style="background:#fffbeb">🎓</div>
+        <div class="stat-card-value" style="color:${absColor}">${absences}</div>
+        <div class="stat-card-label">Effective absences${absences >= 4 ? ' ⚠️' : ''}</div>
+        ${absences >= 4 ? '<div style="font-size:11px;color:#dc2626;margin-top:2px">Upgrade ineligible!</div>' : ''}
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-icon" style="background:#fef3f2">⏰</div>
+        <div class="stat-card-value" style="color:${daysLeft <= 3 ? '#d97706' : '#1e293b'}">${daysLeft !== null ? daysLeft : '—'}</div>
+        <div class="stat-card-label">${nextDue ? 'Days to: ' + nextDue.label.split(' ').slice(0,3).join(' ') : 'No upcoming deadlines'}</div>
+      </div>
+    </div>`;
+  }
+
+  /* ── Countdown cards ── */
+  function renderCountdowns() {
+    const upcoming = getUpcoming();
+    if (!upcoming.length) return '<p class="text-muted text-center" style="padding:20px">All upcoming assignments are complete! 🎉</p>';
+
+    return upcoming.map(a => {
+      const d = App.daysUntil(a.date);
+      const cls = d <= 3 ? 'warn' : d <= 0 ? 'past' : '';
+      const daysClass = d <= 3 ? 'warn' : d > 0 ? '' : 'past';
+      const dateStr = new Date(a.date).toLocaleDateString('en-GB', { weekday:'short', day:'numeric', month:'short' });
+
+      return `
+      <div class="countdown-card ${cls}" id="cd-${a.id}">
+        <div>
+          <div class="countdown-name">
+            ${a.label}
+            ${!a.graded ? '<span class="badge-ng">NG</span>' : `<span class="tag" style="margin-left:6px;font-size:10px">${a.weight}%</span>`}
+          </div>
+          <div class="countdown-date">${dateStr}</div>
+        </div>
+        <div class="countdown-timer">
+          ${d > 0
+            ? `<div class="countdown-days ${daysClass}" id="cd-days-${a.id}">${d}</div>
+               <div class="countdown-unit">day${d !== 1 ? 's' : ''} left</div>`
+            : d === 0
+            ? `<div class="countdown-days" style="color:#dc2626">TODAY</div>`
+            : `<div class="countdown-days past">Past</div>`
+          }
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  /* ── Report progress mini-view ── */
+  function renderReportProgress() {
+    const s = App.getState();
+    const r = s.report;
+    const steps = [
+      { label: 'Topic',    done: !!r.topic    },
+      { label: 'Outline',  done: !!r.outline  },
+      { label: 'Abstract', done: !!r.abstract },
+      { label: 'Draft 1',  done: !!r.draft1   },
+      { label: 'Draft 2',  done: !!r.draft2   },
+      { label: 'Draft 3',  done: !!r.draft3   },
+    ];
+    const stepsComplete = steps.filter(x => x.done).length;
+
+    return `
+    <div class="card" style="margin-top:24px">
+      <div class="card-head">
+        Report Writing Progress
+        <button class="btn btn-sm btn-outline" onclick="App.navigate('report')">Open →</button>
+      </div>
+      <div style="padding:16px 20px">
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+          ${steps.map((st, i) => `
+            <div style="display:flex;align-items:center;gap:4px">
+              <div style="width:28px;height:28px;border-radius:50%;background:${st.done ? '#16a34a' : i === stepsComplete ? '#2563eb' : '#e2e8f0'};color:${st.done || i === stepsComplete ? '#fff' : '#94a3b8'};display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700">${st.done ? '✓' : i + 1}</div>
+              <span style="font-size:12px;color:${st.done ? '#16a34a' : i === stepsComplete ? '#2563eb' : '#94a3b8'}">${st.label}</span>
+              ${i < steps.length - 1 ? '<span style="color:#e2e8f0;margin:0 2px">›</span>' : ''}
+            </div>`).join('')}
+        </div>
+        ${r.title ? `<div style="margin-top:12px;font-size:13px;color:#64748b">Title: <strong style="color:#1e293b">${escHtml(r.title)}</strong></div>` : ''}
+        ${r.draft3 ? `<div style="margin-top:4px;font-size:12px;color:#16a34a">Draft 3 word count: <strong>${App.wordCount(r.draft3)}</strong> / 1,600–1,900</div>` : ''}
+      </div>
+    </div>`;
+  }
+
+  /* ── Continuity status banner ── */
+  function renderContinuityStatus() {
+    const s = App.getState();
+    const r = s.report;
+    if (!r.draft1 && !r.draft3) return '';
+
+    const sourceIds = r.sources.map(src => src.id);
+    const d1Used  = (r.draft1Sources || []);
+    const d3Used  = (r.draft3Sources || []);
+    const overlap = d1Used.filter(id => d3Used.includes(id));
+
+    if (r.draft3 && d1Used.length > 0 && overlap.length < 2) {
+      return `<div class="alert alert-warn" style="margin-bottom:0;margin-top:16px">
+        ⚠️ <strong>Continuity Warning:</strong> Draft 3 must cite at least 2 of the same sources as Draft 1.
+        Currently only <strong>${overlap.length}</strong> shared source(s) detected.
+      </div>`;
+    }
+    if (r.draft3 && overlap.length >= 2) {
+      return `<div class="alert alert-success" style="margin-bottom:0;margin-top:16px">
+        ✓ Continuity OK — ${overlap.length} shared sources across drafts.
+      </div>`;
+    }
+    return '';
+  }
+
+  /* ── Main render ── */
+  function render() {
+    const el = document.getElementById('section-dashboard');
+    if (!el) return;
+
+    el.innerHTML = `
+    <div class="page-header">
+      <h1>Dashboard</h1>
+      <p>ENGL 214 · Academic and Professional Communication · KFUPM · T252</p>
+    </div>
+
+    ${renderStats()}
+
+    <div class="card-grid-2" style="margin-bottom:24px">
+      <div class="card">
+        <div class="card-head">Quick Actions</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px">
+          ${renderQuickActions()}
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          Upgrade Eligibility (+2%)
+          <button class="btn btn-sm btn-secondary" onclick="App.navigate('deadlines')">Details</button>
+        </div>
+        <div id="upgrade-checklist-dash" style="padding:4px 0"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        Upcoming Deadlines
+        <button class="btn btn-sm btn-outline" onclick="App.navigate('deadlines')">Full schedule →</button>
+      </div>
+      <div style="padding:16px;display:flex;flex-direction:column;gap:10px" id="countdown-list">
+        ${renderCountdowns()}
+      </div>
+    </div>
+
+    ${renderReportProgress()}
+    ${renderContinuityStatus()}
+
+    <div class="card" style="margin-top:24px">
+      <div class="card-head">Grade Boundaries</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;padding:16px">
+        ${COURSE.gradeBoundaries.map(g => `
+          <div style="display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--gray-50);border:1px solid var(--gray-200);border-radius:8px;padding:8px 14px;min-width:56px">
+            <span style="font-size:15px;font-weight:800;color:var(--blue)">${g.letter}</span>
+            <span style="font-size:11px;color:var(--text-muted)">${g.min}%+</span>
+          </div>`).join('')}
+      </div>
+    </div>`;
+
+    // Inject upgrade checklist into dashboard panel
+    renderDashUpgrade();
+
+    // Restart live timer
+    if (timerHandle) clearInterval(timerHandle);
+    timerHandle = setInterval(tickCountdowns, 60000);
+  }
+
+  /* ── Render upgrade summary into dashboard card ── */
+  function renderDashUpgrade() {
+    const el = document.getElementById('upgrade-checklist-dash');
+    if (!el) return;
+    const s = App.getState();
+    const effAbs = (s.absences || 0) + Math.floor((s.lates || 0) / 3);
+    const checks = [
+      [effAbs < 4,               `< 4 absences (${effAbs} now)`],
+      [s.upgrade.min_grade,      'Grade ≥ D (60%)'],
+      [COURSE.assignments.filter(a=>a.graded).every(a=>s.assignments[a.id]?.done), 'All assignments done'],
+      [COURSE.assignments.filter(a=>a.graded).every(a=>!s.assignments[a.id]?.late), 'All submitted on time'],
+      [s.upgrade.no_plagiarism,  'No plagiarism penalty'],
+      [s.upgrade.video,          'Video recording submitted'],
+      [s.upgrade.no_asking,      "Didn't ask about upgrade"],
+    ];
+    const allOk = checks.every(([v]) => v);
+    el.innerHTML = checks.map(([ok, lbl]) =>
+      `<div style="display:flex;align-items:center;gap:8px;padding:7px 20px;font-size:13px;border-bottom:1px solid var(--gray-100)">
+        <span style="color:${ok ? '#16a34a' : '#ef4444'};font-weight:700">${ok ? '✓' : '✗'}</span>
+        <span style="color:${ok ? '#1e293b' : '#64748b'}">${lbl}</span>
+      </div>`).join('') +
+    `<div style="padding:10px 20px">
+      <div class="upgrade-result ${allOk ? 'eligible' : 'ineligible'}">${allOk ? '★ Eligible for +2% upgrade' : 'Not yet eligible'}</div>
+    </div>`;
+  }
+
+  /* ── Tick: update day counters ── */
+  function tickCountdowns() {
+    const upcoming = getUpcoming();
+    upcoming.forEach(a => {
+      const el = document.getElementById(`cd-days-${a.id}`);
+      if (el) el.textContent = App.daysUntil(a.date);
+    });
+  }
+
+  return { render };
+})();
+
+/* ── Quick action button styles (injected once) ── */
+(function injectQaStyles() {
+  const style = document.createElement('style');
+  style.textContent = `
+  .quick-action-btn {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+    padding: 16px 8px;
+    border-radius: var(--radius-lg);
+    background: color-mix(in srgb, var(--qa-color) 8%, white);
+    border: 1.5px solid color-mix(in srgb, var(--qa-color) 20%, transparent);
+    transition: all 150ms ease;
+    cursor: pointer;
+  }
+  .quick-action-btn:hover { background: color-mix(in srgb, var(--qa-color) 14%, white); transform: translateY(-1px); box-shadow: 0 4px 8px rgba(0,0,0,.08); }
+  .qa-icon  { font-size: 24px; }
+  .qa-label { font-size: 12.5px; font-weight: 600; color: var(--qa-color); }
+  `;
+  document.head.appendChild(style);
+})();
+
+function escHtml(str) {
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+</script>
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   report.js — Report Writing Assistant
+   ═══════════════════════════════════════════════════════════════ */
+'use strict';
+
+window.report = (() => {
+
+  const STEPS = [
+    { id: 'topic',    label: 'Topic'    },
+    { id: 'outline',  label: 'Outline'  },
+    { id: 'abstract', label: 'Abstract' },
+    { id: 'draft1',   label: 'Draft 1'  },
+    { id: 'draft2',   label: 'Draft 2'  },
+    { id: 'draft3',   label: 'Draft 3'  },
+  ];
+
+  /* ── Stepper HTML ── */
+  function renderStepper(currentStep) {
+    return `<div class="stepper">` +
+      STEPS.map((st, i) => {
+        const done   = i < currentStep;
+        const active = i === currentStep;
+        return `
+        <div class="step-item">
+          ${i > 0 ? `<div class="step-connector ${i <= currentStep ? 'done' : ''}"></div>` : ''}
+          <div class="step-dot ${done ? 'done' : active ? 'active' : ''}">${done ? '✓' : i + 1}</div>
+        </div>
+        <span class="step-label ${active ? 'active' : ''}">${st.label}</span>`;
+      }).join('') +
+    `</div>`;
+  }
+
+  /* ── Source list HTML ── */
+  function renderSourceList(sources, selectable, selectedIds) {
+    if (!sources.length) return `<p class="text-sm text-muted">No sources added yet. Add sources in the Topic step.</p>`;
+    return sources.map(src => `
+      <div class="source-card">
+        <div class="source-card-head">
+          ${selectable ? `<label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer">
+            <input type="checkbox" style="margin-top:3px" data-src-id="${src.id}"
+              ${selectedIds && selectedIds.includes(src.id) ? 'checked' : ''}
+              onchange="report._toggleSourceSel('${src.id}',this.checked)">
+            <div>
+              <div class="source-apa">${escHtml(src.apa)}</div>
+              ${src.notes ? `<div class="text-sm text-muted mt-4">${escHtml(src.notes)}</div>` : ''}
+            </div>
+          </label>` : `<div>
+            <div class="source-apa">${escHtml(src.apa)}</div>
+            ${src.notes ? `<div class="text-sm text-muted mt-4">${escHtml(src.notes)}</div>` : ''}
+          </div>`}
+          <button class="btn btn-sm" style="color:#dc2626;padding:4px 8px;flex-shrink:0" onclick="report._removeSource('${src.id}')">✕</button>
+        </div>
+      </div>`).join('');
+  }
+
+  /* ── Word count bar ── */
+  function renderWordCountBar(text, min, max) {
+    const wc = App.wordCount(text);
+    const cls = wc < min ? 'word-count-short' : wc > max ? 'word-count-over' : 'word-count-ok';
+    const pct = Math.min(100, Math.round((wc / max) * 100));
+    const msg = wc < min ? `${min - wc} words short` : wc > max ? `${wc - max} words over limit` : 'Within range ✓';
+    return `
+    <div class="word-count-bar">
+      <span class="${cls} font-bold">${wc} words</span>
+      <span class="text-muted"> / ${min}–${max} target — ${msg}</span>
+    </div>
+    <div class="progress-bar-wrap mt-4">
+      <div class="progress-bar-fill ${wc > max ? 'red' : wc >= min ? 'green' : 'amber'}" style="width:${pct}%"></div>
+    </div>`;
+  }
+
+  /* ── Continuity check ── */
+  function checkContinuity(r) {
+    if (!r.draft1Sources || !r.draft3Sources || !r.draft3) return null;
+    if (!r.draft1Sources.length) return null;
+    const overlap = r.draft1Sources.filter(id => r.draft3Sources.includes(id));
+    return { overlap: overlap.length, total: r.draft1Sources.length };
+  }
+
+  /* ══════════════════════════════ STEP RENDERERS ══════════════════════════════ */
+
+  function renderTopicStep(r) {
+    return `
+    <div class="card-grid-2" style="gap:20px">
+      <div class="card">
+        <div class="card-head">Report Title & Topic</div>
+        <div class="card-body">
+          <div class="form-group">
+            <label class="form-label">Report Title <span class="text-muted">(must be approved)</span></label>
+            <input class="input-field" id="inp-title" placeholder="e.g., Mitigating Cybersecurity Threats in Saudi Healthcare Systems…"
+              value="${escHtml(r.title)}" oninput="report._saveField('title',this.value)">
+            <div class="form-hint">Use Title Case. Must describe both the problem and solution focus.</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Topic Focus</label>
+            <textarea class="editor-textarea" id="inp-topic" rows="4"
+              placeholder="Describe your narrowed topic in 2–3 sentences. What specific problem will you address? In what context?"
+              oninput="report._saveField('topic',this.value)">${escHtml(r.topic)}</textarea>
+          </div>
+          <button class="btn btn-primary" onclick="report._aiTopicHelp()">✦ AI: Suggest CS/IT Topics &amp; Titles</button>
+          <div id="ai-topic-out" class="ai-response" style="display:none"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">CS/IT Topic Ideas</div>
+        <div style="padding:12px">
+          ${COURSE.csTopics.map(t => `
+            <button class="btn btn-secondary btn-sm" style="margin:4px;text-align:left"
+              onclick="document.getElementById('inp-topic').value='${escHtml(t)}';report._saveField('topic','${escHtml(t)}')">
+              ${t}
+            </button>`).join('')}
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:20px">
+      <div class="card-head">
+        Sources
+        <button class="btn btn-sm btn-outline" onclick="report._showApaModal()">+ Add Source</button>
+      </div>
+      <div style="padding:16px" id="source-list-container">
+        ${renderSourceList(r.sources, false, null)}
+      </div>
+    </div>
+
+    <div class="alert alert-info" style="margin-top:16px">
+      <strong>Continuity rule:</strong> The sources you add here must be cited in your In-Class Drafts, Draft 1, and at least 2 must appear in Draft 3.
+    </div>`;
+  }
+
+  function renderOutlineStep(r) {
+    const template = `1. Introduction
+   1.1 Problem Background
+   1.2 Purpose Statement
+   1.3 Parameter Statement
+   1.4 Audience Statement
+
+2. [Problem Section Heading]
+   2.1 [Sub-Problem 1]
+   2.2 [Sub-Problem 2]
+   2.3 [Sub-Problem 3]
+
+3. [Solution Section Heading]
+   3.1 [Solution 1]
+   3.2 [Solution 2]
+
+4. Evaluation of Solutions
+
+5. Conclusion
+
+6. Recommendations
+
+References`;
+
+    return `
+    <div class="card-grid-2" style="gap:20px">
+      <div class="card">
+        <div class="card-head">Report Outline</div>
+        <div class="card-body">
+          <div class="alert alert-info">
+            Use decimal numbering (1, 1.1, 1.1.1). At least 8 topic sentences in body sections.
+            Apply parallelism, coordination, subordination, and division.
+          </div>
+          <textarea class="editor-textarea" id="inp-outline" rows="20"
+            placeholder="${template}"
+            oninput="report._saveField('outline',this.value)">${escHtml(r.outline)}</textarea>
+          <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+            <button class="btn btn-primary btn-sm" onclick="report._aiOutlineHelp()">✦ AI: Improve Outline</button>
+            <button class="btn btn-secondary btn-sm" onclick="report._insertOutlineTemplate()">Insert Template</button>
+          </div>
+          <div id="ai-outline-out" class="ai-response" style="display:none"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head">Outline Rules</div>
+        <div class="card-body">
+          <ul class="rules-list" style="padding-left:20px">
+            <li><strong>Parallelism:</strong> Use the same grammatical structure for each heading at the same level</li>
+            <li><strong>Coordination:</strong> Headings at the same level should have roughly equal significance</li>
+            <li><strong>Subordination:</strong> Level-2 headings are more specific than Level-1</li>
+            <li><strong>Division:</strong> Each heading divided into at least 2 sub-headings</li>
+            <li>All headings in <strong>Title Case</strong> and <strong>bold</strong></li>
+            <li>At least <strong>8 topic sentences</strong> in the body</li>
+          </ul>
+          <hr class="divider">
+          <div class="card-head" style="padding:0 0 10px;border:none;font-size:13px">Your Sources</div>
+          ${renderSourceList(r.sources, false, null)}
+        </div>
+      </div>
+    </div>`;
+  }
+
+  function renderAbstractStep(r) {
+    return `
+    <div class="card">
+      <div class="card-head">Descriptive Abstract</div>
+      <div class="card-body">
+        <div class="alert alert-info">
+          A <strong>descriptive abstract</strong> summarises what the report covers (not what it concludes).
+          Approximately 4–6 sentences. Does not include numerical results or conclusions.
+        </div>
+        <textarea class="editor-textarea" id="inp-abstract" rows="6"
+          placeholder="This report examines… The report identifies… Solutions evaluated include… The report concludes by recommending…"
+          oninput="report._saveField('abstract',this.value)">${escHtml(r.abstract)}</textarea>
+        <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+          <button class="btn btn-primary btn-sm" onclick="report._aiAbstractHelp()">✦ AI: Draft Abstract</button>
+          <button class="btn btn-secondary btn-sm" onclick="report._aiImprove('abstract')">✦ AI: Improve Mine</button>
+        </div>
+        <div id="ai-abstract-out" class="ai-response" style="display:none"></div>
+      </div>
+    </div>`;
+  }
+
+  function renderDraftStep(r, draftKey, draftNum) {
+    const text  = r[draftKey] || '';
+    const isD1  = draftKey === 'draft1';
+    const isD3  = draftKey === 'draft3';
+    const cont  = draftKey === 'draft3' ? checkContinuity(r) : null;
+
+    const d1Hint = `Draft 1: Introduction and Problems section (700–900 words).
+Must include your typed-up In-Class Drafts 1 & 2 with only spelling/punctuation corrections.`;
+    const d2Hint = `Draft 2: Solutions, Evaluation, Conclusion, and Recommendations (700–900 words).
+Not graded but mandatory. Must include your typed-up In-Class Drafts 3 & 4.`;
+    const d3Hint = `Draft 3: Complete report (1,600–1,900 words) with cover page, abstract, table of contents, body, references, and appendix.
+At least 2 of the 4 Source Notes sources must be cited here.`;
+
+    return `
+    <div class="card-grid-2" style="gap:20px;align-items:start">
+      <div class="card" style="grid-column:1/-1">
+        <div class="card-head">
+          Report Draft ${draftNum}
+          ${isD3 ? '' : `<span class="text-sm text-muted">${isD1 ? '700–900 words' : '700–900 words'}</span>`}
+          ${isD3 ? `<span class="text-sm text-muted">1,600–1,900 words</span>` : ''}
+        </div>
+        <div class="card-body">
+          <div class="alert alert-info">${isD1 ? d1Hint : draftKey === 'draft2' ? d2Hint : d3Hint}</div>
+
+          ${cont ? (cont.overlap >= 2
+            ? `<div class="continuity-ok">✓ Continuity OK — ${cont.overlap} sources shared with Draft 1.</div>`
+            : `<div class="continuity-warn">⚠ Continuity Warning: Only ${cont.overlap} source(s) shared with Draft 1. Need at least 2.</div>`)
+          : ''}
+
+          ${isD3 || isD1 ? `
+          <div class="form-group">
+            <label class="form-label">Sources cited in this draft</label>
+            ${renderSourceList(r.sources, true, r[draftKey + 'Sources'] || [])}
+          </div>` : ''}
+
+          <textarea class="editor-textarea" id="inp-${draftKey}" rows="22"
+            oninput="report._saveDraftField('${draftKey}',this.value)">${escHtml(text)}</textarea>
+
+          ${isD3 ? renderWordCountBar(text, 1600, 1900) : renderWordCountBar(text, 700, 900)}
+
+          <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+            <button class="btn btn-primary btn-sm" onclick="report._aiDraftHelp('${draftKey}',${draftNum})">✦ AI: Writing Feedback</button>
+            <button class="btn btn-secondary btn-sm" onclick="report._aiImprove('${draftKey}')">✦ AI: Suggest Improvements</button>
+            ${isD3 ? `<button class="btn btn-secondary btn-sm" onclick="report._aiCheckAPA('${draftKey}')">✦ AI: APA Check</button>` : ''}
+          </div>
+          <div id="ai-${draftKey}-out" class="ai-response" style="display:none"></div>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  /* ── APA Citation Modal ── */
+  function showApaModal() {
+    const existing = document.getElementById('apa-modal');
+    if (existing) existing.remove();
+
+    const modal = document.createElement('div');
+    modal.className = 'modal-overlay';
+    modal.id = 'apa-modal';
+    modal.innerHTML = `
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>APA 7th Edition Citation Builder</h3>
+        <button class="modal-close" onclick="document.getElementById('apa-modal').remove()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">Source Type</label>
+          <select class="input-field" id="apa-type" onchange="report._updateApaForm()">
+            <option value="journal">Journal Article</option>
+            <option value="book">Book</option>
+            <option value="website">Website / Online Article</option>
+            <option value="news">News Article</option>
+            <option value="chapter">Book Chapter</option>
+            <option value="report">Government / NGO Report</option>
+          </select>
+        </div>
+        <div id="apa-fields"></div>
+        <button class="btn btn-primary w-full mt-12" onclick="report._generateAPA()">Generate APA Reference</button>
+        <div id="apa-out" style="display:none">
+          <div class="apa-result" id="apa-result-text"></div>
+          <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+            <button class="btn btn-success btn-sm" onclick="report._saveApaSource()">+ Add to My Sources</button>
+            <button class="btn btn-secondary btn-sm" onclick="navigator.clipboard.writeText(document.getElementById('apa-result-text').textContent)">Copy</button>
+          </div>
+        </div>
+      </div>
+    </div>`;
+    document.body.appendChild(modal);
+    modal.addEventListener('click', e => { if (e.target === modal) modal.remove(); });
+    updateApaForm();
+  }
+
+  function getApaFields() {
+    return {
+      journal: [
+        { id:'authors',   label:'Author(s)',      ph:'Last, F. I., & Last, F. I.' },
+        { id:'year',      label:'Year',           ph:'2023' },
+        { id:'title',     label:'Article Title',  ph:'Title in sentence case' },
+        { id:'journal',   label:'Journal Name',   ph:'Journal of Computer Science' },
+        { id:'volume',    label:'Volume',         ph:'12' },
+        { id:'issue',     label:'Issue',          ph:'3' },
+        { id:'pages',     label:'Pages',          ph:'45–67' },
+        { id:'doi',       label:'DOI / URL',      ph:'https://doi.org/10.xxxx/xxxxx' },
+      ],
+      book: [
+        { id:'authors',   label:'Author(s)',      ph:'Last, F. I.' },
+        { id:'year',      label:'Year',           ph:'2020' },
+        { id:'title',     label:'Book Title',     ph:'Title in Italics (Title Case)' },
+        { id:'edition',   label:'Edition',        ph:'3rd ed. (leave blank if 1st)' },
+        { id:'publisher', label:'Publisher',      ph:'Pearson' },
+      ],
+      website: [
+        { id:'authors',   label:'Author(s)',      ph:'Last, F. I. (or Organisation name)' },
+        { id:'year',      label:'Year (& date)',  ph:'2024, March 15' },
+        { id:'title',     label:'Page/Article Title', ph:'Sentence case' },
+        { id:'site',      label:'Website / Source Name', ph:'Name of Website' },
+        { id:'url',       label:'URL',            ph:'https://www.example.com/page' },
+      ],
+      news: [
+        { id:'authors',   label:'Author(s)',      ph:'Last, F. I.' },
+        { id:'year',      label:'Year, Month Day', ph:'2024, April 5' },
+        { id:'title',     label:'Article Title',  ph:'Sentence case' },
+        { id:'source',    label:'Publication',    ph:'Arab News' },
+        { id:'url',       label:'URL',            ph:'https://arabnews.com/...' },
+      ],
+      chapter: [
+        { id:'authors',   label:'Chapter Author(s)', ph:'Last, F. I.' },
+        { id:'year',      label:'Year',           ph:'2022' },
+        { id:'chTitle',   label:'Chapter Title',  ph:'Sentence case' },
+        { id:'editors',   label:'Book Editor(s)', ph:'Last, F. I. (Ed.)' },
+        { id:'bookTitle', label:'Book Title',     ph:'Title in Italics' },
+        { id:'pages',     label:'Pages',          ph:'pp. 45–67' },
+        { id:'publisher', label:'Publisher',      ph:'Springer' },
+      ],
+      report: [
+        { id:'authors',   label:'Author / Organisation', ph:'Ministry of Communications and IT' },
+        { id:'year',      label:'Year',           ph:'2023' },
+        { id:'title',     label:'Report Title',   ph:'Full title in italics' },
+        { id:'publisher', label:'Publisher / Organisation', ph:'MCIT' },
+        { id:'url',       label:'URL',            ph:'https://...' },
+      ],
+    };
+  }
+
+  function updateApaForm() {
+    const type = document.getElementById('apa-type')?.value;
+    const fields = getApaFields()[type] || [];
+    const el = document.getElementById('apa-fields');
+    if (!el) return;
+    el.innerHTML = fields.map(f => `
+      <div class="form-group">
+        <label class="form-label">${f.label}</label>
+        <input class="input-field" id="apa-${f.id}" placeholder="${f.ph}">
+      </div>`).join('');
+    const out = document.getElementById('apa-out');
+    if (out) out.style.display = 'none';
+  }
+
+  function val(id) { return (document.getElementById(id)?.value || '').trim(); }
+
+  function generateAPA() {
+    const type = val('apa-type');
+    let ref = '';
+
+    if (type === 'journal') {
+      const au  = val('apa-authors');
+      const yr  = val('apa-year');
+      const tit = val('apa-title');
+      const jnl = val('apa-journal');
+      const vol = val('apa-volume');
+      const iss = val('apa-issue');
+      const pg  = val('apa-pages');
+      const doi = val('apa-doi');
+      ref = `${au} (${yr}). ${tit}. ${jnl}, ${vol}${iss ? `(${iss})` : ''}, ${pg}.${doi ? ` ${doi}` : ''}`;
+    } else if (type === 'book') {
+      const au  = val('apa-authors');
+      const yr  = val('apa-year');
+      const tit = val('apa-title');
+      const ed  = val('apa-edition');
+      const pub = val('apa-publisher');
+      ref = `${au} (${yr}). ${tit}${ed ? ` (${ed})` : ''}. ${pub}.`;
+    } else if (type === 'website') {
+      const au  = val('apa-authors');
+      const yr  = val('apa-year');
+      const tit = val('apa-title');
+      const sit = val('apa-site');
+      const url = val('apa-url');
+      ref = `${au} (${yr}). ${tit}. ${sit}. ${url}`;
+    } else if (type === 'news') {
+      const au  = val('apa-authors');
+      const yr  = val('apa-year');
+      const tit = val('apa-title');
+      const src = val('apa-source');
+      const url = val('apa-url');
+      ref = `${au} (${yr}). ${tit}. ${src}. ${url}`;
+    } else if (type === 'chapter') {
+      const au  = val('apa-authors');
+      const yr  = val('apa-year');
+      const ch  = val('apa-chTitle');
+      const ed  = val('apa-editors');
+      const bk  = val('apa-bookTitle');
+      const pg  = val('apa-pages');
+      const pub = val('apa-publisher');
+      ref = `${au} (${yr}). ${ch}. In ${ed}, ${bk} (${pg}). ${pub}.`;
+    } else if (type === 'report') {
+      const au  = val('apa-authors');
+      const yr  = val('apa-year');
+      const tit = val('apa-title');
+      const pub = val('apa-publisher');
+      const url = val('apa-url');
+      ref = `${au} (${yr}). ${tit}. ${pub}.${url ? ` ${url}` : ''}`;
+    }
+
+    const outEl = document.getElementById('apa-out');
+    const txtEl = document.getElementById('apa-result-text');
+    if (outEl && txtEl) {
+      txtEl.textContent = ref;
+      outEl.style.display = 'block';
+    }
+    window._lastApaRef = ref;
+  }
+
+  function saveApaSource() {
+    const ref = window._lastApaRef;
+    if (!ref) return;
+    const s = App.getState();
+    const id = 'src_' + Date.now();
+    s.report.sources.push({ id, apa: ref, notes: '' });
+    App.save();
+    const modal = document.getElementById('apa-modal');
+    if (modal) modal.remove();
+    render();
+  }
+
+  /* ══════════════════════════ AI HELPERS ══════════════════════════ */
+
+  async function aiCall(outId, messages) {
+    const el = document.getElementById(outId);
+    if (!el) return;
+    el.style.display = 'block';
+    el.className = 'ai-response loading';
+    el.textContent = '';
+    try {
+      await App.callAI(messages, text => {
+        el.className = 'ai-response';
+        el.textContent = text;
+      });
+    } catch (e) {
+      el.className = 'ai-response';
+      el.innerHTML = `<span style="color:#dc2626">Error: ${escHtml(e.message)}</span>`;
+    }
+  }
+
+  function aiTopicHelp() {
+    const s = App.getState().report;
+    aiCall('ai-topic-out', [{
+      role: 'user',
+      content: `I'm a Computer Science / IT student at KFUPM taking ENGL 214.
+My current topic focus: "${s.topic || '(not set yet)'}"
+
+Please:
+1. Suggest 3 specific, well-focused problem-solution report topics suitable for a CS/IT student.
+2. For each, provide a report title in the format: "[Specific Problem] in [Context]: [Solution Approach]".
+3. Briefly explain why each topic works well.
+
+Keep titles concise and in Title Case.`
+    }]);
+  }
+
+  function aiOutlineHelp() {
+    const s = App.getState().report;
+    aiCall('ai-outline-out', [{
+      role: 'user',
+      content: `Report title: "${s.title || '(not set)'}"
+Topic: "${s.topic || '(not set)'}"
+My current outline:
+${s.outline || '(empty)'}
+
+Please:
+1. Check my outline for parallelism, coordination, subordination, and division.
+2. Suggest specific improvements.
+3. Provide a revised version if needed.
+
+ENGL 214 requires: decimal numbering (1, 1.1, etc.), at least 8 topic sentences in the body, Title Case headings.`
+    }]);
+  }
+
+  function aiAbstractHelp() {
+    const s = App.getState().report;
+    aiCall('ai-abstract-out', [{
+      role: 'user',
+      content: `Write a descriptive abstract (4–6 sentences) for this ENGL 214 report:
+Title: "${s.title || '(not set)'}"
+Topic/Focus: "${s.topic || '(not set)'}"
+Outline:
+${s.outline || '(not set)'}
+
+A descriptive abstract covers WHAT the report examines, NOT the findings. Do not state conclusions.`
+    }]);
+  }
+
+  function aiDraftHelp(draftKey, draftNum) {
+    const s = App.getState().report;
+    const text = s[draftKey] || '';
+    aiCall(`ai-${draftKey}-out`, [{
+      role: 'user',
+      content: `Please review my ENGL 214 Draft ${draftNum}:
+
+Title: "${s.title}"
+${text ? `Draft text:\n${text.slice(0, 3000)}` : '(draft is empty)'}
+
+Provide:
+1. Specific feedback on content, organisation, and language (3–5 points each)
+2. Identify any APA citation issues
+3. Flag any sentences that should be paraphrased better
+4. Note the word count and whether it meets the target ${draftNum === 3 ? '(1,600–1,900 words)' : '(700–900 words)'}`
+    }]);
+  }
+
+  function aiImprove(field) {
+    const s = App.getState().report;
+    const text = s[field] || '';
+    const label = { abstract:'Abstract', draft1:'Draft 1', draft2:'Draft 2', draft3:'Draft 3' }[field] || field;
+    aiCall(`ai-${field}-out`, [{
+      role: 'user',
+      content: `Improve the following ${label} from an ENGL 214 report (CS/IT student, KFUPM).
+Focus on: academic vocabulary, sentence variety, clarity, and APA citation style.
+Keep the same content and structure.
+
+${text.slice(0, 3000)}`
+    }]);
+  }
+
+  function aiCheckAPA(draftKey) {
+    const s = App.getState().report;
+    const text = s[draftKey] || '';
+    aiCall(`ai-${draftKey}-out`, [{
+      role: 'user',
+      content: `Check the APA 7th edition citations in this text.
+List all in-text citations found and flag any that are incorrectly formatted.
+Then check the References section (if present) for formatting errors.
+
+Report text:
+${text.slice(0, 3000)}`
+    }]);
+  }
+
+  /* ══════════════════════════ STATE MUTATIONS ══════════════════════════ */
+
+  function saveField(key, value) {
+    const s = App.getState();
+    s.report[key] = value;
+    App.save();
+    if (key === 'title') {
+      const el = document.getElementById('inp-title');
+      if (el && el.value !== value) el.value = value;
+    }
+  }
+
+  function saveDraftField(draftKey, value) {
+    const s = App.getState();
+    s.report[draftKey] = value;
+    App.save();
+    // Update word count bar inline
+    const wc = App.wordCount(value);
+    const bar = document.getElementById(`wc-bar-${draftKey}`);
+    if (bar) bar.innerHTML = renderWordCountBar(value,
+      draftKey === 'draft3' ? 1600 : 700,
+      draftKey === 'draft3' ? 1900 : 900);
+  }
+
+  function removeSource(id) {
+    const s = App.getState();
+    s.report.sources = s.report.sources.filter(src => src.id !== id);
+    // Also remove from draft source tracking
+    s.report.draft1Sources = (s.report.draft1Sources || []).filter(x => x !== id);
+    s.report.draft3Sources = (s.report.draft3Sources || []).filter(x => x !== id);
+    App.save();
+    render();
+  }
+
+  function toggleSourceSel(id, checked) {
+    const s = App.getState();
+    const step = s.report.step;
+    const field = step === 3 ? 'draft1Sources' : 'draft3Sources';
+    if (!s.report[field]) s.report[field] = [];
+    if (checked) {
+      if (!s.report[field].includes(id)) s.report[field].push(id);
+    } else {
+      s.report[field] = s.report[field].filter(x => x !== id);
+    }
+    App.save();
+  }
+
+  function insertOutlineTemplate() {
+    const tmpl = `1. Introduction
+   1.1 Background
+   1.2 Purpose Statement
+   1.3 Parameters
+   1.4 Audience
+
+2. Problems
+   2.1 [Problem 1]
+   2.2 [Problem 2]
+   2.3 [Problem 3]
+
+3. Solutions
+   3.1 [Solution 1]
+   3.2 [Solution 2]
+
+4. Evaluation of Solutions
+   4.1 Advantages
+   4.2 Limitations
+
+5. Conclusion
+
+6. Recommendations
+
+References`;
+    const el = document.getElementById('inp-outline');
+    if (el) { el.value = tmpl; saveField('outline', tmpl); }
+  }
+
+  function goStep(n) {
+    const s = App.getState();
+    s.report.step = Math.max(0, Math.min(STEPS.length - 1, n));
+    App.save();
+    render();
+  }
+
+  /* ══════════════════════════ MAIN RENDER ══════════════════════════ */
+  function render() {
+    const el = document.getElementById('section-report');
+    if (!el) return;
+    const r = App.getState().report;
+    const step = r.step || 0;
+
+    let stepContent = '';
+    if (step === 0) stepContent = renderTopicStep(r);
+    else if (step === 1) stepContent = renderOutlineStep(r);
+    else if (step === 2) stepContent = renderAbstractStep(r);
+    else if (step === 3) stepContent = renderDraftStep(r, 'draft1', 1);
+    else if (step === 4) stepContent = renderDraftStep(r, 'draft2', 2);
+    else if (step === 5) stepContent = renderDraftStep(r, 'draft3', 3);
+
+    el.innerHTML = `
+    <div class="page-header">
+      <h1>Report Writing Assistant</h1>
+      <p>Problem-Solution Report · 1,600–1,900 words · APA 7th edition · CS/IT</p>
+    </div>
+
+    ${renderStepper(step)}
+
+    ${stepContent}
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:24px;padding-top:16px;border-top:1px solid var(--gray-200)">
+      <div style="display:flex;gap:8px">
+        ${step > 0 ? `<button class="btn btn-secondary" onclick="report._goStep(${step-1})">← Back</button>` : ''}
+        <button class="btn btn-secondary btn-sm" onclick="report._showApaModal()">APA Builder</button>
+      </div>
+      ${step < STEPS.length - 1 ? `<button class="btn btn-primary" onclick="report._goStep(${step+1})">Next: ${STEPS[step+1].label} →</button>` : '<span class="tag">Draft 3 complete ✓</span>'}
+    </div>`;
+  }
+
+  /* ── Public API ── */
+  return {
+    render,
+    _showApaModal:      showApaModal,
+    _updateApaForm:     updateApaForm,
+    _generateAPA:       generateAPA,
+    _saveApaSource:     saveApaSource,
+    _saveField:         saveField,
+    _saveDraftField:    saveDraftField,
+    _removeSource:      removeSource,
+    _toggleSourceSel:   toggleSourceSel,
+    _insertOutlineTemplate: insertOutlineTemplate,
+    _goStep:            goStep,
+    _aiTopicHelp:       aiTopicHelp,
+    _aiOutlineHelp:     aiOutlineHelp,
+    _aiAbstractHelp:    aiAbstractHelp,
+    _aiDraftHelp:       aiDraftHelp,
+    _aiImprove:         aiImprove,
+    _aiCheckAPA:        aiCheckAPA,
+  };
+})();
+
+</script>
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   exam.js — Exam Prep: Midterm + Final quizzes
+   Uses real questions from ENGL 214 Midterm Examples and Final
+   Exam Practice (25 Questions, With Answers).
+   ═══════════════════════════════════════════════════════════════ */
+'use strict';
+
+window.exam = (() => {
+
+  /* ══════════════════════════════════════════════════════════════
+     QUESTION BANKS
+  ══════════════════════════════════════════════════════════════ */
+
+  /* ── FINAL EXAM: All 25 verified questions from course material ── */
+  const FINAL_QUESTIONS = [
+    {
+      q: 'The defining feature of a cover letter is that it is written to…',
+      opts: ['Accompany an email','Make a special request','Ask for an interview','Provide references'],
+      ans: 2,
+      cat: 'Job Skills',
+      exp: 'A cover letter\'s primary purpose is to request an interview with a prospective employer — it accompanies your résumé and persuades the reader to meet you.'
+    },
+    {
+      q: 'Unlike the readers of your report, the audience for your oral presentation…',
+      opts: ['Has a longer attention span','Has more time to digest what you say','Can always go back to review what you said','Is more easily distracted, for example by interruptions or chairs being moved'],
+      ans: 3,
+      cat: 'Presentations',
+      exp: 'Live audiences face constant distractions (noise, movement, phone alerts) that readers of a written report do not face. Readers can also re-read, while listeners cannot.'
+    },
+    {
+      q: 'Which of the following phrases does NOT need editing because of repetition?',
+      opts: ['Rectangular in shape','Surrounded on all sides','Round and smooth','Empty vacuum'],
+      ans: 2,
+      cat: 'Grammar & Editing',
+      exp: '"Round and smooth" describes two separate qualities, so it is not redundant. The others are tautologies: "rectangular in shape", "surrounded on all sides", and "empty vacuum" all repeat meaning.'
+    },
+    {
+      q: 'Which of the following does NOT break the rules of email netiquette in professional communication?',
+      opts: ['Including text-message abbreviations','Responding to an email as soon as it is received','Using emojis (such as smiley faces)','Sending the same email many times to the same recipient'],
+      ans: 1,
+      cat: 'Business Emails',
+      exp: 'Responding promptly is professional good practice. Abbreviations, emojis in formal contexts, and spamming are all netiquette violations.'
+    },
+    {
+      q: 'Which of the following is the most appropriate title for an Architecture student\'s ENGL 214 report?',
+      opts: [
+        'An Evaluation of Two Popular Investment Strategies in the Dubai Property Market',
+        'An Argument in Favor of Using Artificial Intelligence to Improve Healthcare in South Africa',
+        'Reducing Sulphur Dioxide Emissions in Wuhan, China Using Algae-Powered Buildings',
+        'Megatall Structures: An Analysis of the Problems and Solutions'
+      ],
+      ans: 3,
+      cat: 'Report Writing',
+      exp: 'Option D is directly related to architecture and follows the required problem-solution format. Option C mentions buildings but is primarily an environmental topic, and it is too broad/off-topic for architecture.'
+    },
+    {
+      q: 'An applicant\'s career portfolio does NOT include…',
+      opts: ['Extra copies of the résumé','Links to the social network sites they belong to','Contact information of their referees','A copy of a long report they wrote for a university course'],
+      ans: 3,
+      cat: 'Job Skills',
+      exp: 'A long academic report is not typically included in a career portfolio, which focuses on professional credentials, short writing samples, and contact details rather than lengthy coursework.'
+    },
+    {
+      q: 'Which of the following must appear on the cover page of an ENGL 214 report?',
+      opts: ['Submission date and page number','Author\'s details and date of submission','Report title and informative abstract','Semester theme and university logo'],
+      ans: 1,
+      cat: 'Report Writing',
+      exp: 'The cover page must include the author\'s name, institution, course, and date of submission — along with the report title. An informative abstract belongs inside the report, not on the cover page.'
+    },
+    {
+      q: 'What is the best paraphrase for the sentence: "The concept of global warming is unknown to over 25% of the world\'s people."',
+      opts: [
+        'Almost one-third of the world knows little about global warming',
+        'Climate change is an idea that three-quarters of the world know a lot about',
+        'More than a quarter of the global population is ignorant of global warming',
+        'The greenhouse effect is a new idea for a quarter of the world'
+      ],
+      ans: 0,
+      cat: 'Summary & Paraphrase',
+      exp: '"Almost one-third" accurately paraphrases "over 25%". Option B focuses on the 75% who do know, which shifts the meaning. Option C uses "ignorant" (too judgmental) and Option D introduces the incorrect term "greenhouse effect".'
+    },
+    {
+      q: 'Which of the following statements about social networking sites is WRONG?',
+      opts: [
+        'Employers can use these sites to screen job applicants',
+        'Unsuitable content on these sites can spoil a job seeker\'s application',
+        'These sites can help job seekers enhance their professional image',
+        'Employers do not want applicants to engage in social networking'
+      ],
+      ans: 3,
+      cat: 'Job Skills',
+      exp: 'Option D is incorrect. Employers do look at social networking sites and a professional online presence (e.g. LinkedIn) can actually help your application. The problem is unprofessional content, not social networking itself.'
+    },
+    {
+      q: 'Making your report on "water usage in desert environments" relevant to Saudi Arabia is a way of…',
+      opts: ['Widening the focus of your report','Narrowing your topic','Generalising your topic area','Identifying your audience'],
+      ans: 1,
+      cat: 'Report Writing',
+      exp: 'Restricting a broad topic (water in deserts) to a specific country (Saudi Arabia) is an act of narrowing. It makes the report more focused and manageable.'
+    },
+    {
+      q: 'A report\'s table of contents does NOT serve as ________ the material which follows.',
+      opts: ['A plan of','An abstract of','A reference page for','A navigation tool for'],
+      ans: 2,
+      cat: 'Report Writing',
+      exp: 'The table of contents is a plan (structure), an abstract-like overview, and a navigation tool — but it is not a reference page. References are listed in the References section.'
+    },
+    {
+      q: 'In your résumé, you should mention…',
+      opts: ['The time and date of an interview','Your work location preferences','Any relevant skills','Your salary expectations'],
+      ans: 2,
+      cat: 'Job Skills',
+      exp: 'Résumés include relevant skills, experience, and qualifications. Interview times, location preferences, and salary expectations are discussed later in the hiring process, not in the résumé.'
+    },
+    {
+      q: 'Which of the following is NOT a special consideration when preparing a talk to be given to an INTERNATIONAL audience?',
+      opts: ['Rehearsing your presentation','Researching your audience\'s culture','Being careful with humour','Using visuals with universally understood icons'],
+      ans: 0,
+      cat: 'Presentations',
+      exp: 'Rehearsing is important for ALL presentations, not specifically for international audiences. The other three options (culture research, careful humour, universal visuals) are specific to cross-cultural communication.'
+    },
+    {
+      q: 'Which part of the following APA reference is NOT accurate?\n"H. Al-Awami. (2018, August 15). The never-ending building boom in China. China Today. https://chinatoday.com/2018/08/15/building-boom"',
+      opts: ['The date','The author','The publication','The article title'],
+      ans: 1,
+      cat: 'APA Referencing',
+      exp: 'In APA 7th edition, authors are formatted as: Last name, First initial. (e.g., Al-Awami, H.) The reference incorrectly puts the initial first.'
+    },
+    {
+      q: 'Which of the following must be cited?',
+      opts: ['Common-knowledge formulas','Well-known proverbs and sayings','A quote from a well-known professor','Readily available geographical data'],
+      ans: 2,
+      cat: 'APA Referencing',
+      exp: 'Any direct quote or specific idea from a named individual must be cited, regardless of how well-known they are. Common knowledge, proverbs, and widely available facts do not require citation.'
+    },
+    {
+      q: 'Read the following sentence and select the correct answer to fill the gap.\n"The building was missing one of ______ doors and windows."',
+      opts: ['Its','It is','Its\'','It\'s'],
+      ans: 0,
+      cat: 'Grammar & Editing',
+      exp: '"Its" (no apostrophe) is the possessive pronoun. "It\'s" = "it is". "Its\'" does not exist in standard English.'
+    },
+    {
+      q: 'You have paraphrased information from page 309 of a book: "Sear, F. (2013). Roman architecture (3rd ed.). Cornell University Press." Which is the preferred in-text citation?',
+      opts: ['(Sear, 2013, p. 309)','(Sear, F. 2013, p. 309)','(Sear, 2013)','(Roman Architecture, p. 309)'],
+      ans: 0,
+      cat: 'APA Referencing',
+      exp: 'APA 7th edition in-text citation format: (Author, Year, p. X) when citing a specific page. First name initials are never used in in-text citations. The title is not used when there is an author.'
+    },
+    {
+      q: 'Which of the following is good advice on giving an oral presentation?',
+      opts: ['Let PowerPoint do the talking','Read it from notecards','Just get through it using YouTube clips','Plan it and prepare notes'],
+      ans: 3,
+      cat: 'Presentations',
+      exp: 'Planning and preparing notes ensures you deliver confidently and cover all key points. Reading from notecards or relying on slides/videos suggests you are not prepared and reduces audience engagement.'
+    },
+    {
+      q: 'Which of the following is NOT a good hook for an oral presentation?',
+      opts: ['A question','A short quotation','An interesting statistic','A plan of your talk'],
+      ans: 3,
+      cat: 'Presentations',
+      exp: 'A "plan of your talk" is an outline — it informs, but it does not hook the audience\'s attention. Effective hooks (questions, quotes, statistics) create curiosity or emotion.'
+    },
+    {
+      q: 'Which of the following is an example of a run-on sentence (i.e., contains a grammar error)?',
+      opts: [
+        'He was very friendly, so everyone liked him immediately',
+        'It is important to eat well, however, exercise and sleep are also important',
+        'Ahmed completed his tasks and left',
+        'Mr. Smith, along with all of the other managers, took his place at the table'
+      ],
+      ans: 1,
+      cat: 'Grammar & Editing',
+      exp: '"However" is a conjunctive adverb, not a coordinating conjunction. Joining two independent clauses with a comma + however is a comma splice. It should be: "...eat well; however, exercise..." or "...eat well. However, exercise..."'
+    },
+    {
+      q: 'In writing a letter, you can show the "you attitude" by __________.',
+      opts: [
+        'Clearly stating your own personal needs and wishes',
+        'Looking at matters from the reader\'s point of view',
+        'Including a high number of "you" and "your" words',
+        'Effectively persuading the reader to do what you want'
+      ],
+      ans: 1,
+      cat: 'Business Emails',
+      exp: 'The "you attitude" means focusing on the reader\'s needs, interests, and perspective — not on yours. Simply including "you" many times is superficial and not the same as genuinely considering the reader.'
+    },
+    {
+      q: 'You conducted an interview with Dr Yasser Tawfiq in the Department of Mechanical Engineering on February 20th earlier this year. How will you write your in-text APA citation?',
+      opts: [
+        '(Y. Tawfiq, personal communication, February 20, 2020)',
+        '(Yasser Tawfiq, personal communication, Feb 20, 2020)',
+        '(Tawfiq, personal interview, February 20, 2020)',
+        '(Y. Tawfiq, interview, February 20, 2020)'
+      ],
+      ans: 0,
+      cat: 'APA Referencing',
+      exp: 'Personal communications use the format: (Initial. Surname, personal communication, Month Day, Year). "Personal communication" is the correct descriptor — not "interview". The full first name is not used.'
+    },
+    {
+      q: 'To insert words into a quotation, writers use__________.',
+      opts: ['Square brackets','Ellipses','Parentheses','The word \'sic\''],
+      ans: 0,
+      cat: 'APA Referencing',
+      exp: 'Square brackets [ ] are used to add clarifying words inside a quotation. Ellipses (…) indicate omitted words. "Sic" marks errors in the original. Parentheses are used for citations.'
+    },
+    {
+      q: 'Who would be the most suitable person to use as a reference in your résumé?',
+      opts: ['A community leader','A friend','A former employer','One of your professors'],
+      ans: 2,
+      cat: 'Job Skills',
+      exp: 'A former employer can directly comment on your professional skills, work ethic, and performance — the most relevant qualities for a job application. Friends are not appropriate; professors are good but a former employer is better.'
+    },
+    {
+      q: 'Proofread the following sentences. Choose the one which needs correcting.',
+      opts: [
+        'The technical staff were asked to lock their offices',
+        'If petroleum prices continue to fall, fracking will be uneconomical',
+        'The test results were bad, they couldn\'t be published',
+        'Passengers whose seats were at the rear were asked to board first'
+      ],
+      ans: 2,
+      cat: 'Grammar & Editing',
+      exp: '"The test results were bad, they couldn\'t be published" is a comma splice — two independent clauses joined only by a comma. Correct versions: "...were bad; they couldn\'t..." or "...were bad, so they couldn\'t..." or split into two sentences.'
+    },
+  ];
+
+  /* ── MIDTERM: APA Referencing questions ── */
+  const MIDTERM_APA = [
+    {
+      q: 'Which of the following is the correct APA 7th edition in-text citation for a direct quote from page 45 of a 2021 book by Al-Farsi?',
+      opts: ['(Al-Farsi, 2021, p. 45)','(Al-Farsi 2021, 45)','(Al-Farsi, 2021)','(Al-Farsi, p. 45, 2021)'],
+      ans: 0,
+      cat: 'APA: In-Text',
+      exp: 'For a direct quote, APA 7 requires (Author, Year, p. page). The "p." abbreviation precedes the page number. Year and page are separated by a comma.'
+    },
+    {
+      q: 'In an APA 7 reference list, what is the correct format for the title of a journal article?',
+      opts: [
+        'Title Case with italics',
+        'Sentence case, not italicised',
+        'ALL CAPS',
+        'Title Case, not italicised'
+      ],
+      ans: 1,
+      cat: 'APA: References',
+      exp: 'Journal article titles use sentence case (only the first word and proper nouns capitalised) and are NOT italicised. The journal name is italicised.'
+    },
+    {
+      q: 'A journal article has no DOI. What should you include in the APA reference?',
+      opts: ['The URL of the journal homepage','The URL where the article was retrieved','Leave the reference without a URL','The print ISSN number'],
+      ans: 1,
+      cat: 'APA: References',
+      exp: 'If no DOI exists, include the direct URL where the article can be found. The journal homepage URL is too general. No URL is acceptable only for print sources with no online presence.'
+    },
+    {
+      q: 'How do you cite a source by three authors in APA 7th edition (in-text, subsequent citations)?',
+      opts: ['(Smith, Jones, & Lee, 2020)','(Smith et al., 2020)','(Smith and colleagues, 2020)','(Smith, 2020)'],
+      ans: 1,
+      cat: 'APA: In-Text',
+      exp: 'In APA 7, for works with 3 or more authors, ALL in-text citations (including the first) use "et al." after the first author\'s name.'
+    },
+    {
+      q: 'Which is the correct APA 7 reference for a book by Kolin (2016) published by Cengage Learning?',
+      opts: [
+        'Kolin, P. C. (2016). Successful writing at work (11th ed.). Cengage Learning.',
+        'Kolin, P. C. (2016). "Successful Writing at Work" (11th ed.). Cengage Learning.',
+        'Kolin P.C., 2016, Successful Writing at Work (11th ed), Cengage.',
+        'P.C. Kolin (2016), Successful writing at work. Cengage Learning.'
+      ],
+      ans: 0,
+      cat: 'APA: References',
+      exp: 'APA 7 book format: Author, A. A. (Year). Title in sentence case (edition if not first). Publisher. No publisher location is needed in APA 7.'
+    },
+    {
+      q: 'What punctuation separates the journal volume number from the page numbers in an APA 7 reference?',
+      opts: ['A comma','A semi-colon','A colon','A dash'],
+      ans: 0,
+      cat: 'APA: References',
+      exp: 'Format: Journal Name, Volume(Issue), Pages. e.g., Applied Linguistics, 42(3), 114–132. Volume and pages are separated by a comma.'
+    },
+    {
+      q: 'According to APA 7, what is the hanging indent format for a references page?',
+      opts: [
+        'First line indented, subsequent lines flush left',
+        'All lines indented equally',
+        'First line flush left, subsequent lines indented 0.5 inches',
+        'No indentation required'
+      ],
+      ans: 2,
+      cat: 'APA: References',
+      exp: 'The hanging indent means the first line of each reference is flush with the left margin, and all subsequent lines are indented 0.5 inches (approx. 1.27 cm).'
+    },
+    {
+      q: 'You are quoting from a website with no page numbers. Which is the correct in-text citation?',
+      opts: ['(Author, Year)','(Author, Year, p. N/A)','(Author, Year, para. X) or (Author, Year)','(Website Name, Year)'],
+      ans: 2,
+      cat: 'APA: In-Text',
+      exp: 'For websites with no page numbers, use a paragraph number if visible (para. 3) or heading + paragraph. If neither is practical, the author and year alone is acceptable in APA 7.'
+    },
+  ];
+
+  /* ── MIDTERM: TRAAP Evaluation questions ── */
+  const MIDTERM_TRAAP = [
+    {
+      q: 'Which TRAAP criterion asks you to consider the author\'s credentials and the type of publication?',
+      opts: ['Timeliness','Relevance','Authority','Accuracy'],
+      ans: 2,
+      cat: 'TRAAP',
+      exp: 'Authority evaluates who wrote the source (qualifications, expertise, institutional affiliation) and where it was published (peer-reviewed journal vs. personal blog).'
+    },
+    {
+      q: 'An article published in 2004 about smartphone security. Which TRAAP criterion most directly affects its usefulness for a current report?',
+      opts: ['Timeliness','Relevance','Authority','Purpose'],
+      ans: 0,
+      cat: 'TRAAP',
+      exp: 'Timeliness asks whether the information is current enough for your needs. In fast-moving fields like cybersecurity, a 20-year-old article is likely outdated.'
+    },
+    {
+      q: 'A source is written by the CEO of a company that sells the exact product being reviewed. Which TRAAP criterion raises concerns?',
+      opts: ['Timeliness','Relevance','Accuracy','Purpose'],
+      ans: 3,
+      cat: 'TRAAP',
+      exp: 'Purpose evaluates WHY the source was written. A CEO reviewing their own product has a clear financial bias — the purpose is to sell, not to inform objectively.'
+    },
+    {
+      q: 'You find a detailed academic article on cloud computing privacy, but your report is about AI ethics. Which TRAAP criterion is most directly problematic?',
+      opts: ['Timeliness','Relevance','Authority','Accuracy'],
+      ans: 1,
+      cat: 'TRAAP',
+      exp: 'Relevance asks: "Does this source relate to my topic?" A detailed cloud security article has low relevance to an AI ethics report, even if it is authoritative and current.'
+    },
+    {
+      q: 'A Wikipedia article provides no references and some facts are disputed. Which TRAAP criterion does this most directly affect?',
+      opts: ['Timeliness','Relevance','Authority','Accuracy'],
+      ans: 3,
+      cat: 'TRAAP',
+      exp: 'Accuracy asks whether the information is supported by evidence, peer-reviewed, verifiable, and free of obvious errors. Unreferenced, disputed Wikipedia content fails this criterion.'
+    },
+    {
+      q: 'In your ENGL 214 Source Notes evaluation, which combination of TRAAP criteria determines whether a source is "low-level", "mid-level", or "high-level"?',
+      opts: [
+        'Timeliness and Purpose only',
+        'All five TRAAP criteria together',
+        'Authority and Accuracy only',
+        'Relevance and Timeliness only'
+      ],
+      ans: 1,
+      cat: 'TRAAP',
+      exp: 'All five TRAAP criteria (Timeliness, Relevance, Authority, Accuracy, Purpose) are weighed together to determine the overall quality and appropriateness of a source for academic writing.'
+    },
+  ];
+
+  /* ── MIDTERM: Summary & Paraphrase questions ── */
+  const MIDTERM_SUMMARY = [
+    {
+      q: 'Which of the following is the best paraphrase of: "The New Orleans Police Department secretly used Palantir\'s AI to predict crime"?',
+      opts: [
+        'The NOPD secretly used AI from a company called Palantir to forecast criminal activity without public knowledge',
+        'Police in New Orleans tried to predict the future using computers',
+        'Palantir is a company that sells predictive AI',
+        'The NOPD used computers to fight crime, which was controversial'
+      ],
+      ans: 0,
+      cat: 'Summary & Paraphrase',
+      exp: 'A good paraphrase rewrites the idea in different words while preserving all key information: who (NOPD), what (used AI), from whom (Palantir), for what (predict crime), and how (secretly). Option A achieves this.'
+    },
+    {
+      q: 'A summary should be…',
+      opts: [
+        'Longer than the original and include your own opinions',
+        'A shorter version of the original in your own words, covering the main points',
+        'A list of direct quotes from the original text',
+        'Identical to the original but with different formatting'
+      ],
+      ans: 1,
+      cat: 'Summary & Paraphrase',
+      exp: 'A summary is a condensed version of the source\'s main ideas, written entirely in your own words. It should not include your opinions, direct quotes, or details irrelevant to your argument.'
+    },
+    {
+      q: 'You have paraphrased a sentence but kept the same sentence structure, replacing only a few words with synonyms. This is…',
+      opts: [
+        'Acceptable as long as you cite the source',
+        'A good paraphrase',
+        'Still plagiarism, even with a citation',
+        'Required in APA style'
+      ],
+      ans: 2,
+      cat: 'Summary & Paraphrase',
+      exp: 'Patchwriting (keeping structure and replacing words with synonyms) is considered plagiarism even when cited, because you have not actually rewritten the idea. You must restructure the sentence and use your own vocabulary.'
+    },
+    {
+      q: 'According to ENGL 214, a paraphrase of a specific page should include…',
+      opts: [
+        'Only the author\'s name',
+        'Only the year',
+        'The author, year, and page number',
+        'The full reference'
+      ],
+      ans: 2,
+      cat: 'Summary & Paraphrase',
+      exp: 'When paraphrasing a specific passage (especially from a book or article), APA recommends including the page number: (Author, Year, p. X). This helps readers locate the original passage.'
+    },
+    {
+      q: 'A 118-word summary of a 600-word article covers the main argument and key supporting points without the author\'s minor examples. This summary is…',
+      opts: [
+        'Too short — summaries must be at least half the length',
+        'Appropriate — it is concise and covers the key points',
+        'Plagiarism because it omits information',
+        'A paraphrase, not a summary'
+      ],
+      ans: 1,
+      cat: 'Summary & Paraphrase',
+      exp: 'A good summary captures the main argument and significant supporting points in a much shorter form. There is no minimum length rule — conciseness is a virtue. Omitting minor examples is normal and expected.'
+    },
+  ];
+
+  /* ── All midterm questions combined ── */
+  const MIDTERM_QUESTIONS = [...MIDTERM_APA, ...MIDTERM_TRAAP, ...MIDTERM_SUMMARY];
+
+  /* ══════════════════════════════════════════════════════════════
+     QUIZ ENGINE
+  ══════════════════════════════════════════════════════════════ */
+
+  let quizState = null;
+
+  function startQuiz(type) {
+    const questions = type === 'midterm' ? shuffle([...MIDTERM_QUESTIONS]) : shuffle([...FINAL_QUESTIONS]);
+    quizState = {
+      type,
+      questions,
+      current: 0,
+      answers: new Array(questions.length).fill(null),
+      revealed: new Array(questions.length).fill(false),
+      startTime: Date.now(),
+    };
+    renderQuiz();
+  }
+
+  function shuffle(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+
+  function selectAnswer(optIdx) {
+    if (!quizState) return;
+    const q = quizState.current;
+    if (quizState.revealed[q]) return; // already answered
+    quizState.answers[q] = optIdx;
+    quizState.revealed[q] = true;
+    renderQuizQuestion();
+  }
+
+  function nextQuestion() {
+    if (!quizState) return;
+    if (quizState.current < quizState.questions.length - 1) {
+      quizState.current++;
+      renderQuizQuestion();
+    } else {
+      finishQuiz();
+    }
+  }
+
+  function prevQuestion() {
+    if (!quizState || quizState.current === 0) return;
+    quizState.current--;
+    renderQuizQuestion();
+  }
+
+  function finishQuiz() {
+    const correct = quizState.answers.filter((a, i) => a === quizState.questions[i].ans).length;
+    const total   = quizState.questions.length;
+    const pct     = Math.round((correct / total) * 100);
+    const s = App.getState();
+    const key = quizState.type === 'midterm' ? 'midterm' : 'final';
+    s.exam[key].scores.push({ score: pct, correct, total, date: new Date().toISOString() });
+    s.exam[key].lastAttempt = { score: pct, correct, total };
+    App.save();
+    renderResults(correct, total, pct);
+  }
+
+  /* ── Render the quiz question ── */
+  function renderQuizQuestion() {
+    const el = document.getElementById('quiz-content');
+    if (!el || !quizState) return;
+    const { questions, current, answers, revealed } = quizState;
+    const q   = questions[current];
+    const ans = answers[current];
+    const rev = revealed[current];
+    const pct = Math.round((current / questions.length) * 100);
+
+    const cats = [...new Set(questions.map(x => x.cat))];
+    const catCounts = Object.fromEntries(cats.map(c => [c,
+      questions.filter((x,i) => x.cat === c && answers[i] !== null && answers[i] === x.ans).length + '/' +
+      questions.filter(x => x.cat === c).length
+    ]));
+
+    el.innerHTML = `
+    <div class="quiz-counter">Question ${current + 1} of ${questions.length} · ${q.cat}</div>
+    <div class="quiz-progress-bar"><div class="quiz-progress-fill" style="width:${pct}%"></div></div>
+
+    ${q.q.includes('\n') ? `<div class="quiz-passage">${escHtml(q.q.split('\n')[0])}</div><div class="quiz-question">${escHtml(q.q.split('\n').slice(1).join('\n'))}</div>` : `<div class="quiz-question">${escHtml(q.q)}</div>`}
+
+    <div id="options-container">
+      ${q.opts.map((opt, i) => {
+        let cls = '';
+        if (rev) {
+          if (i === q.ans)  cls = 'correct disabled';
+          else if (i === ans && i !== q.ans) cls = 'incorrect disabled';
+          else cls = 'disabled';
+        } else if (i === ans) cls = 'selected';
+        return `<div class="quiz-option ${cls}" onclick="${rev ? '' : `exam._selectAnswer(${i})`}">
+          <span class="option-letter">${'ABCD'[i]}</span>
+          <span>${escHtml(opt)}</span>
+        </div>`;
+      }).join('')}
+    </div>
+
+    ${rev ? `<div class="quiz-explanation ${ans === q.ans ? 'correct' : 'incorrect'}">
+      ${ans === q.ans ? '✓ Correct!' : `✗ Incorrect. The answer is <strong>${'ABCD'[q.ans]}: ${escHtml(q.opts[q.ans])}</strong>`}<br>
+      <span style="font-size:13px;margin-top:4px;display:block">${escHtml(q.exp)}</span>
+    </div>` : ''}
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:20px">
+      <button class="btn btn-secondary btn-sm" onclick="exam._prevQ()" ${current === 0 ? 'disabled' : ''}>← Prev</button>
+      <div style="display:flex;gap:4px">
+        ${questions.map((_,i) => `<div style="width:10px;height:10px;border-radius:50%;background:${
+          answers[i] === null ? '#e2e8f0' : answers[i] === questions[i].ans ? '#16a34a' : '#dc2626'
+        };cursor:pointer" onclick="exam._jumpTo(${i})"></div>`).join('')}
+      </div>
+      <button class="btn btn-primary btn-sm" onclick="exam._nextQ()">
+        ${current < questions.length - 1 ? 'Next →' : 'Finish'}
+      </button>
+    </div>`;
+  }
+
+  /* ── Results screen ── */
+  function renderResults(correct, total, pct) {
+    const el = document.getElementById('quiz-content');
+    if (!el) return;
+
+    // Category breakdown
+    const { questions, answers } = quizState;
+    const cats = [...new Set(questions.map(q => q.cat))];
+    const catStats = cats.map(cat => {
+      const catQs = questions.map((q,i) => ({q,i})).filter(({q}) => q.cat === cat);
+      const catCorrect = catQs.filter(({q,i}) => answers[i] === q.ans).length;
+      return { cat, correct: catCorrect, total: catQs.length, pct: Math.round(catCorrect/catQs.length*100) };
+    }).sort((a,b) => a.pct - b.pct);
+
+    // History
+    const s = App.getState();
+    const key = quizState.type === 'midterm' ? 'midterm' : 'final';
+    const history = s.exam[key].scores || [];
+
+    el.innerHTML = `
+    <div style="text-align:center;padding:20px 0 16px">
+      <div class="score-ring" style="--pct:${pct * 3.6}deg;margin:0 auto">
+        <span class="score-ring-text">${pct}%</span>
+      </div>
+      <div style="font-size:22px;font-weight:800;margin-top:12px">${correct} / ${total} correct</div>
+      <div style="font-size:16px;color:var(--text-muted);margin-top:4px">
+        ${pct >= 80 ? '🌟 Excellent!' : pct >= 60 ? '👍 Good — review weak areas below.' : '📚 Keep studying — focus on the red categories.'}
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px">
+      <div class="card-head">Category Breakdown</div>
+      <div style="padding:12px 16px">
+        ${catStats.map(c => `
+          <div style="margin-bottom:10px">
+            <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px">
+              <span>${c.cat}</span>
+              <span style="font-weight:600;color:${c.pct >= 70 ? '#16a34a' : c.pct >= 50 ? '#d97706' : '#dc2626'}">${c.correct}/${c.total} (${c.pct}%)</span>
+            </div>
+            <div class="progress-bar-wrap">
+              <div class="progress-bar-fill ${c.pct >= 70 ? 'green' : c.pct >= 50 ? 'amber' : 'red'}" style="width:${c.pct}%"></div>
+            </div>
+          </div>`).join('')}
+      </div>
+    </div>
+
+    ${history.length > 1 ? `
+    <div class="card" style="margin-bottom:16px">
+      <div class="card-head">Score History</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;padding:12px 16px">
+        ${history.map((h,i) => `<div style="padding:6px 12px;border-radius:var(--radius);background:${h.score >= 80 ? '#f0fdf4' : '#fef2f2'};font-size:13px;font-weight:600;color:${h.score >= 80 ? '#16a34a' : '#dc2626'}">Attempt ${i+1}: ${h.score}%</div>`).join('')}
+      </div>
+    </div>` : ''}
+
+    <div class="card" style="margin-bottom:16px">
+      <div class="card-head">Questions You Got Wrong</div>
+      <div style="padding:12px 16px">
+        ${questions.map((q,i) => answers[i] !== q.ans ? `
+          <div style="padding:10px 0;border-bottom:1px solid var(--gray-100)">
+            <div style="font-size:13px;font-weight:600;color:#dc2626;margin-bottom:4px">${escHtml(q.q.split('\n')[0].slice(0,80))}…</div>
+            <div style="font-size:12.5px;color:var(--text-muted)">Your answer: <span style="color:#dc2626">${q.opts[answers[i]] ? escHtml(q.opts[answers[i]]) : 'Not answered'}</span></div>
+            <div style="font-size:12.5px;color:#16a34a">Correct: ${escHtml(q.opts[q.ans])}</div>
+          </div>` : '').filter(Boolean).join('') || '<p class="text-sm text-muted">All correct! 🎉</p>'}
+      </div>
+    </div>
+
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <button class="btn btn-primary" onclick="exam._startQuiz('${quizState.type}')">Try Again (New Shuffle)</button>
+      <button class="btn btn-secondary" onclick="exam._reviewAll()">Review All Questions</button>
+      <button class="btn btn-secondary" onclick="exam._backToMenu()">Back to Menu</button>
+    </div>`;
+  }
+
+  /* ── Review all (after completion) ── */
+  function reviewAll() {
+    const el = document.getElementById('quiz-content');
+    if (!el || !quizState) return;
+    const { questions, answers } = quizState;
+    el.innerHTML = `
+    <h3 style="font-size:16px;font-weight:700;margin-bottom:16px">Full Review</h3>
+    ${questions.map((q, i) => {
+      const correct = answers[i] === q.ans;
+      return `<div style="padding:14px;border:1.5px solid ${correct ? '#86efac' : '#fca5a5'};border-radius:var(--radius);margin-bottom:12px;background:${correct ? '#f0fdf4' : '#fef2f2'}">
+        <div style="font-size:13.5px;font-weight:600;margin-bottom:8px">${i+1}. ${escHtml(q.q)}</div>
+        ${q.opts.map((opt, j) => `<div style="font-size:13px;padding:3px 0;color:${j === q.ans ? '#16a34a' : j === answers[i] && j !== q.ans ? '#dc2626' : '#64748b'};font-weight:${j === q.ans || j === answers[i] ? '600' : '400'}">
+          ${'ABCD'[j]}. ${escHtml(opt)} ${j === q.ans ? '✓' : j === answers[i] ? '✗' : ''}
+        </div>`).join('')}
+        <div style="margin-top:8px;font-size:12.5px;color:#475569;border-top:1px solid rgba(0,0,0,.06);padding-top:8px">${escHtml(q.exp)}</div>
+      </div>`;
+    }).join('')}
+    <button class="btn btn-secondary mt-16" onclick="exam._backToMenu()">← Back to Menu</button>`;
+  }
+
+  /* ── MAIN RENDER ── */
+  function render() {
+    const el = document.getElementById('section-exam');
+    if (!el) return;
+    const s = App.getState();
+
+    // Scores summary
+    function scoreSum(key) {
+      const h = s.exam[key]?.scores || [];
+      if (!h.length) return null;
+      const last = h[h.length-1];
+      return { ...last, attempts: h.length, best: Math.max(...h.map(x=>x.score)) };
+    }
+    const midSum = scoreSum('midterm');
+    const finSum = scoreSum('final');
+
+    el.innerHTML = `
+    <div class="page-header">
+      <h1>Exam Prep</h1>
+      <p>Practice with real ENGL 214 questions · Track your weak areas</p>
+    </div>
+
+    <div class="card-grid-2" style="margin-bottom:24px">
+
+      <div class="card">
+        <div class="card-head">Midterm Exam · 15%</div>
+        <div style="padding:16px">
+          <div class="alert alert-info" style="margin-bottom:12px">
+            <strong>Format:</strong> APA referencing (10%), Summary (35%), TRAAP Evaluation (35%), Language (20%).<br>
+            <strong>Duration:</strong> 75 minutes · Based on a provided reading passage.
+          </div>
+          ${midSum ? `<div style="display:flex;gap:16px;margin-bottom:12px">
+            <div><div class="stat-card-value" style="font-size:20px;color:${midSum.best>=70?'#16a34a':'#d97706'}">${midSum.best}%</div><div class="text-sm text-muted">Best</div></div>
+            <div><div class="stat-card-value" style="font-size:20px">${midSum.last}</div><div class="text-sm text-muted">Last</div></div>
+            <div><div class="stat-card-value" style="font-size:20px">${midSum.attempts}</div><div class="text-sm text-muted">Attempts</div></div>
+          </div>` : '<p class="text-sm text-muted" style="margin-bottom:12px">No attempts yet.</p>'}
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-primary btn-sm" onclick="exam._startQuiz('midterm')">Start Midterm Quiz</button>
+            <button class="btn btn-secondary btn-sm" onclick="exam._startCategory('midterm','APA')">APA Only</button>
+            <button class="btn btn-secondary btn-sm" onclick="exam._startCategory('midterm','TRAAP')">TRAAP Only</button>
+            <button class="btn btn-secondary btn-sm" onclick="exam._startCategory('midterm','Summary')">Summary Only</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">Final Exam · 15%</div>
+        <div style="padding:16px">
+          <div class="alert alert-info" style="margin-bottom:12px">
+            <strong>Format:</strong> 50 multiple-choice questions (60 min).<br>
+            Topics: APA, job skills, report writing, emails, grammar, presentations.
+          </div>
+          ${finSum ? `<div style="display:flex;gap:16px;margin-bottom:12px">
+            <div><div class="stat-card-value" style="font-size:20px;color:${finSum.best>=70?'#16a34a':'#d97706'}">${finSum.best}%</div><div class="text-sm text-muted">Best</div></div>
+            <div><div class="stat-card-value" style="font-size:20px">${finSum.last}</div><div class="text-sm text-muted">Last</div></div>
+            <div><div class="stat-card-value" style="font-size:20px">${finSum.attempts}</div><div class="text-sm text-muted">Attempts</div></div>
+          </div>` : '<p class="text-sm text-muted" style="margin-bottom:12px">No attempts yet.</p>'}
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-primary btn-sm" onclick="exam._startQuiz('final')">Start Final Quiz (25 Qs)</button>
+            ${['APA Referencing','Grammar & Editing','Job Skills','Business Emails','Report Writing','Presentations'].map(cat =>
+              `<button class="btn btn-secondary btn-sm" onclick="exam._startCategory('final','${cat}')">${cat}</button>`
+            ).join('')}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head" id="quiz-header">Select a quiz above to begin</div>
+      <div style="padding:20px" id="quiz-content">
+        <div class="alert alert-info">
+          Choose a quiz or category above. Questions are shuffled each attempt.<br>
+          After answering, you'll see an explanation for each question.
+        </div>
+        <div style="margin-top:16px">
+          <h4 style="font-size:13px;font-weight:700;margin-bottom:10px;color:var(--text-muted)">FINAL EXAM STUDY TOPICS</h4>
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            ${['APA in-text citations','APA reference list','Paraphrase vs. summary','TRAAP source evaluation','Email netiquette','Cover letter format','Résumé sections','Report structure','Run-on sentences & comma splices','Presentation hooks','You attitude','Portfolio contents','Social media & job searches','Redundancy & editing'].map(t =>
+              `<span class="tag">${t}</span>`).join('')}
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  function backToMenu() {
+    quizState = null;
+    render();
+  }
+
+  function jumpTo(i) {
+    if (!quizState) return;
+    quizState.current = i;
+    renderQuizQuestion();
+  }
+
+  function startCategory(type, cat) {
+    const pool = type === 'midterm' ? MIDTERM_QUESTIONS : FINAL_QUESTIONS;
+    const filtered = pool.filter(q => q.cat.toLowerCase().includes(cat.toLowerCase()));
+    if (!filtered.length) { alert(`No questions found for category: ${cat}`); return; }
+    quizState = {
+      type,
+      questions: shuffle([...filtered]),
+      current: 0,
+      answers: new Array(filtered.length).fill(null),
+      revealed: new Array(filtered.length).fill(false),
+      startTime: Date.now(),
+    };
+    const hdr = document.getElementById('quiz-header');
+    if (hdr) hdr.textContent = `${type === 'midterm' ? 'Midterm' : 'Final'} — ${cat} (${filtered.length} questions)`;
+    renderQuizQuestion();
+  }
+
+  return {
+    render,
+    _startQuiz:      startQuiz,
+    _startCategory:  startCategory,
+    _selectAnswer:   selectAnswer,
+    _nextQ:          nextQuestion,
+    _prevQ:          prevQuestion,
+    _jumpTo:         jumpTo,
+    _reviewAll:      reviewAll,
+    _backToMenu:     backToMenu,
+  };
+})();
+
+</script>
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   jobs.js — Job Skills: Cover Letter, Résumé, Email, Job Ad
+   ═══════════════════════════════════════════════════════════════ */
+'use strict';
+
+window.jobs = (() => {
+
+  let activeTab = 'cover';
+
+  /* ══════════════════════════════════════════════════════════════
+     EMAIL TEMPLATES
+  ══════════════════════════════════════════════════════════════ */
+  const EMAIL_TEMPLATES = [
+    {
+      name: 'Job Application Email',
+      subject: 'Application for [Position Title] — [Your Full Name]',
+      body: `Dear [Mr./Ms. Last Name],
+
+I am writing to apply for the [Position Title] position advertised on [Platform/Date]. As a [Year] student of [Major] at King Fahd University of Petroleum and Minerals, I believe my academic background and skills make me a strong candidate for this role.
+
+Please find my résumé and cover letter attached for your consideration. I would welcome the opportunity to discuss how my qualifications align with your requirements.
+
+Thank you for your time. I look forward to hearing from you.
+
+Yours sincerely,
+[Full Name]
+[Student ID / KFUPM Email]
+[Phone Number]`
+    },
+    {
+      name: 'Follow-up After Interview',
+      subject: 'Follow-up — [Position Title] Interview on [Date]',
+      body: `Dear [Mr./Ms. Last Name],
+
+Thank you for taking the time to meet with me on [Date] to discuss the [Position Title] role at [Company Name]. I enjoyed learning more about the team and the exciting work you are doing in [field/area].
+
+The conversation confirmed my enthusiasm for this opportunity, and I remain very interested in joining [Company Name]. Please do not hesitate to contact me if you require any further information.
+
+I look forward to hearing from you regarding next steps.
+
+Yours sincerely,
+[Full Name]
+[Contact Information]`
+    },
+    {
+      name: 'Internship Request',
+      subject: 'Request for Summer Internship Opportunity — [Your Name], [Major]',
+      body: `Dear [Mr./Ms. Last Name],
+
+I am a [Year] student majoring in [Major] at King Fahd University of Petroleum and Minerals. I am writing to enquire whether [Company Name] offers summer internship positions in [Department/Field].
+
+I am particularly interested in [specific area] and believe that an internship at [Company Name] would provide valuable practical experience to complement my academic studies. I have attached my résumé for your review and would be grateful for the chance to discuss any available opportunities.
+
+Thank you for your consideration.
+
+Yours sincerely,
+[Full Name]
+[Student ID | Email | Phone]`
+    },
+    {
+      name: 'Professional Request (Information)',
+      subject: '[Brief, specific subject line]',
+      body: `Dear [Mr./Ms. Last Name],
+
+I hope this email finds you well. My name is [Full Name], and I am a [Year] student of [Major] at KFUPM.
+
+[One sentence explaining context: e.g., "I am currently researching [topic] for my ENGL 214 report and would like to ask for your expertise."]
+
+Specifically, I would like to know:
+1. [Question 1]
+2. [Question 2]
+
+I appreciate your time and expertise. Please let me know if you require any further information from my end.
+
+Yours sincerely,
+[Full Name]
+[Contact Details]`
+    },
+  ];
+
+  /* ══════════════════════════════════════════════════════════════
+     COVER LETTER TAB
+  ══════════════════════════════════════════════════════════════ */
+  function renderCoverTab(s) {
+    const cl = s.jobs.coverLetter || '';
+    return `
+    <div class="card-grid-2" style="gap:20px">
+      <div class="card">
+        <div class="card-head">Cover Letter Builder</div>
+        <div class="card-body">
+          <div class="alert alert-info">
+            <strong>ENGL 214 requirement:</strong> 1 page, professional format, "you attitude",
+            tailored to the specific job advertisement. Include: why you want THIS company,
+            what YOU offer THEM (skills matching their requirements), and a clear call to action.
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Your Full Name</label>
+            <input class="input-field" id="cl-name" placeholder="Mohammed Al-Qutami"
+              value="${escHtml(getClField('name'))}" oninput="jobs._setClField('name',this.value)">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Your Contact Info</label>
+            <input class="input-field" id="cl-contact" placeholder="s202012345@kfupm.edu.sa | +966 5X XXX XXXX"
+              value="${escHtml(getClField('contact'))}" oninput="jobs._setClField('contact',this.value)">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Recipient Name &amp; Title</label>
+            <input class="input-field" id="cl-recipient" placeholder="Mr. Ahmed Al-Ghamdi, HR Manager"
+              value="${escHtml(getClField('recipient'))}" oninput="jobs._setClField('recipient',this.value)">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Company &amp; Address</label>
+            <input class="input-field" id="cl-company" placeholder="Saudi Aramco, Dhahran, Saudi Arabia"
+              value="${escHtml(getClField('company'))}" oninput="jobs._setClField('company',this.value)">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Position Applied For</label>
+            <input class="input-field" id="cl-position" placeholder="Software Engineer Intern"
+              value="${escHtml(getClField('position'))}" oninput="jobs._setClField('position',this.value)">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Opening Paragraph</label>
+            <textarea class="editor-textarea" rows="3" id="cl-opening"
+              placeholder="I am writing to apply for the… position advertised on… As a [Year] [Major] student at KFUPM…"
+              oninput="jobs._setClField('opening',this.value)">${escHtml(getClField('opening'))}</textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Body Paragraph(s) — Why you? Why them?</label>
+            <textarea class="editor-textarea" rows="5" id="cl-body"
+              placeholder="During my studies I have developed… [Company] attracts me because… My [skill] would contribute to…"
+              oninput="jobs._setClField('body',this.value)">${escHtml(getClField('body'))}</textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Closing Paragraph</label>
+            <textarea class="editor-textarea" rows="2" id="cl-closing"
+              placeholder="I would welcome the opportunity to discuss… Please find my résumé attached…"
+              oninput="jobs._setClField('closing',this.value)">${escHtml(getClField('closing'))}</textarea>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-primary btn-sm" onclick="jobs._aiCoverLetter()">✦ AI: Generate Full Letter</button>
+            <button class="btn btn-secondary btn-sm" onclick="jobs._aiImproveCL()">✦ AI: Improve Mine</button>
+            <button class="btn btn-secondary btn-sm" onclick="jobs._buildCLPreview()">Preview →</button>
+          </div>
+          <div id="ai-cl-out" class="ai-response" style="display:none"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          Cover Letter Preview
+          <button class="btn btn-sm btn-secondary" onclick="jobs._copyCL()">Copy Text</button>
+        </div>
+        <div style="padding:24px 28px;font-family:Georgia,serif;font-size:13.5px;line-height:1.8;min-height:500px" id="cl-preview">
+          ${buildCLPreview(s)}
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:20px">
+      <div class="card-head">Cover Letter Checklist</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px;padding:16px">
+        ${[
+          'One page only',
+          'Addressed to a named individual (not "Dear Sir/Madam")',
+          'Tailored to the specific company and role',
+          'Shows knowledge of the company',
+          'Matches skills to the job requirements',
+          '"You attitude" — focus on what you offer them',
+          'Professional tone throughout',
+          'Clear call to action in closing',
+          'Contact details included',
+          'Date included',
+          'No spelling or grammar errors',
+          'Consistent formatting with your résumé',
+        ].map(item => `
+          <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;font-size:13px">
+            <input type="checkbox" style="margin-top:3px">
+            <span>${item}</span>
+          </label>`).join('')}
+      </div>
+    </div>`;
+  }
+
+  function getClField(field) {
+    const s = App.getState();
+    if (!s.jobs.clFields) s.jobs.clFields = {};
+    return s.jobs.clFields[field] || '';
+  }
+
+  function setClField(field, value) {
+    const s = App.getState();
+    if (!s.jobs.clFields) s.jobs.clFields = {};
+    s.jobs.clFields[field] = value;
+    App.save();
+    const prev = document.getElementById('cl-preview');
+    if (prev) prev.innerHTML = buildCLPreview(s);
+  }
+
+  function buildCLPreview(s) {
+    if (!s.jobs.clFields) return '<p class="text-muted text-sm">Fill in the fields on the left to see your preview.</p>';
+    const f = s.jobs.clFields;
+    const today = new Date().toLocaleDateString('en-GB', { day:'numeric', month:'long', year:'numeric' });
+    if (!f.name && !f.position) return '<p class="text-muted text-sm">Fill in the fields on the left to see your preview.</p>';
+    return `
+      <div style="margin-bottom:20px">
+        <strong>${f.name || '[Your Name]'}</strong><br>
+        ${f.contact || '[Your Contact Info]'}
+      </div>
+      <div style="margin-bottom:20px">
+        ${today}<br><br>
+        ${f.recipient || '[Recipient Name & Title]'}<br>
+        ${f.company || '[Company & Address]'}
+      </div>
+      <p>Dear ${f.recipient ? f.recipient.split(',')[0].replace(/^(Mr\.|Ms\.|Dr\.)\s*/,'$1 ') : '[Recipient Name]'},</p>
+      <br>
+      <p>${f.opening || '[Opening paragraph…]'}</p>
+      <br>
+      <p>${f.body || '[Body paragraph(s)…]'}</p>
+      <br>
+      <p>${f.closing || '[Closing paragraph…]'}</p>
+      <br>
+      <p>Yours sincerely,</p>
+      <br><br>
+      <p><strong>${f.name || '[Your Name]'}</strong></p>`;
+  }
+
+  /* ══════════════════════════════════════════════════════════════
+     RÉSUMÉ TAB
+  ══════════════════════════════════════════════════════════════ */
+  function renderResumeTab(s) {
+    const rf = s.jobs.resumeFields || {};
+    return `
+    <div class="card-grid-2" style="gap:20px">
+      <div class="card">
+        <div class="card-head">Résumé Builder</div>
+        <div class="card-body">
+          <div class="alert alert-info">
+            <strong>ENGL 214 requirement:</strong> 1 page, reverse-chronological order.
+            Sections: Contact Info, Objective/Profile, Education, Experience, Skills, References.
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input class="input-field" id="rv-name" placeholder="Mohammed Ali Al-Qutami"
+              value="${escHtml(rf.name||'')}" oninput="jobs._setRf('name',this.value)">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Contact Info (Phone | Email | LinkedIn)</label>
+            <input class="input-field" id="rv-contact" placeholder="+966 5X XXX XXXX | m.alqutami@kfupm.edu.sa"
+              value="${escHtml(rf.contact||'')}" oninput="jobs._setRf('contact',this.value)">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Professional Profile / Objective (2–3 sentences)</label>
+            <textarea class="editor-textarea" rows="3" id="rv-profile"
+              placeholder="Motivated Computer Science student at KFUPM (graduating [Year])…"
+              oninput="jobs._setRf('profile',this.value)">${escHtml(rf.profile||'')}</textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Education (most recent first)</label>
+            <textarea class="editor-textarea" rows="3" id="rv-edu"
+              placeholder="B.S. Computer Science, KFUPM, expected May 2027 | GPA: 3.X/4.0&#10;Relevant courses: Data Structures, Cybersecurity, Machine Learning"
+              oninput="jobs._setRf('edu',this.value)">${escHtml(rf.edu||'')}</textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Work / Internship Experience</label>
+            <textarea class="editor-textarea" rows="4" id="rv-exp"
+              placeholder="Software Intern · Company Name · June–August 2025&#10;• Developed [X] using [Y], resulting in [Z]&#10;• Collaborated with [team] to…"
+              oninput="jobs._setRf('exp',this.value)">${escHtml(rf.exp||'')}</textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Technical Skills</label>
+            <textarea class="editor-textarea" rows="2" id="rv-skills"
+              placeholder="Languages: Python, Java, C++, SQL&#10;Tools: Git, Docker, AWS, VS Code&#10;Concepts: Machine Learning, Cybersecurity, Agile"
+              oninput="jobs._setRf('skills',this.value)">${escHtml(rf.skills||'')}</textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Activities / Projects / Certifications</label>
+            <textarea class="editor-textarea" rows="3" id="rv-other"
+              placeholder="• ACM Student Chapter, KFUPM (Member, 2024–present)&#10;• Google Cybersecurity Certificate (2025)&#10;• Final Year Project: [brief description]"
+              oninput="jobs._setRf('other',this.value)">${escHtml(rf.other||'')}</textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">References</label>
+            <input class="input-field" id="rv-refs"
+              placeholder="Available upon request"
+              value="${escHtml(rf.refs||'Available upon request')}" oninput="jobs._setRf('refs',this.value)">
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-primary btn-sm" onclick="jobs._aiResume()">✦ AI: Improve Bullet Points</button>
+            <button class="btn btn-secondary btn-sm" onclick="jobs._aiResumeCheck()">✦ AI: Review Résumé</button>
+          </div>
+          <div id="ai-rv-out" class="ai-response" style="display:none"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          Résumé Preview
+          <button class="btn btn-sm btn-secondary" onclick="window.print()">Print</button>
+        </div>
+        <div id="resume-preview-container" style="padding:8px">
+          ${buildResumePreview(s.jobs.resumeFields || {})}
+        </div>
+      </div>
+    </div>`;
+  }
+
+  function setRf(field, value) {
+    const s = App.getState();
+    if (!s.jobs.resumeFields) s.jobs.resumeFields = {};
+    s.jobs.resumeFields[field] = value;
+    App.save();
+    const el = document.getElementById('resume-preview-container');
+    if (el) el.innerHTML = buildResumePreview(s.jobs.resumeFields);
+  }
+
+  function buildResumePreview(rf) {
+    if (!rf || !rf.name) return '<p class="text-muted text-sm" style="padding:16px">Fill in the fields to see your résumé preview.</p>';
+    function lines(text) { return (text || '').split('\n').filter(Boolean); }
+    function bullets(text) {
+      return lines(text).map(l =>
+        l.trim().startsWith('•') ? `<li>${escHtml(l.replace(/^•\s*/,''))}</li>` : `<li>${escHtml(l)}</li>`
+      ).join('');
+    }
+    return `
+    <div class="resume-preview">
+      <div class="resume-name">${escHtml(rf.name||'')}</div>
+      <div class="resume-contact">${escHtml(rf.contact||'')}</div>
+      ${rf.profile ? `<div class="resume-section-head">Professional Profile</div><p style="font-size:12.5px;line-height:1.6">${escHtml(rf.profile)}</p>` : ''}
+      ${rf.edu ? `<div class="resume-section-head">Education</div><ul style="padding-left:18px;font-size:12.5px;line-height:1.7">${bullets(rf.edu)}</ul>` : ''}
+      ${rf.exp ? `<div class="resume-section-head">Experience</div><ul style="padding-left:18px;font-size:12.5px;line-height:1.7">${bullets(rf.exp)}</ul>` : ''}
+      ${rf.skills ? `<div class="resume-section-head">Skills</div><ul style="padding-left:18px;font-size:12.5px;line-height:1.7">${bullets(rf.skills)}</ul>` : ''}
+      ${rf.other ? `<div class="resume-section-head">Activities &amp; Projects</div><ul style="padding-left:18px;font-size:12.5px;line-height:1.7">${bullets(rf.other)}</ul>` : ''}
+      <div class="resume-section-head">References</div>
+      <p style="font-size:12.5px">${escHtml(rf.refs||'Available upon request')}</p>
+    </div>`;
+  }
+
+  /* ══════════════════════════════════════════════════════════════
+     EMAIL TAB
+  ══════════════════════════════════════════════════════════════ */
+  function renderEmailTab() {
+    return `
+    <div class="card-grid-2" style="gap:20px">
+      <div class="card">
+        <div class="card-head">Email Templates</div>
+        <div style="padding:12px">
+          ${EMAIL_TEMPLATES.map((t,i) => `
+            <button class="email-template-btn" onclick="jobs._loadEmailTemplate(${i})">
+              <strong>${t.name}</strong>
+              <div class="text-sm text-muted">Subject: ${t.subject.slice(0,50)}…</div>
+            </button>`).join('')}
+        </div>
+        <div style="padding:12px 16px;border-top:1px solid var(--gray-100)">
+          <div class="form-group">
+            <label class="form-label">Or: Describe an email to write</label>
+            <textarea class="editor-textarea" rows="2" id="email-prompt"
+              placeholder="e.g., Write a follow-up email after a job interview at Aramco for a data analyst role…"></textarea>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="jobs._aiWriteEmail()">✦ AI: Write Email</button>
+        </div>
+        <div id="ai-email-out" class="ai-response" style="display:none;margin:0 16px 16px"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          Email Editor
+          <button class="btn btn-sm btn-secondary" onclick="jobs._aiCheckEmail()">✦ AI: Check Tone</button>
+        </div>
+        <div style="padding:16px">
+          <div class="form-group">
+            <label class="form-label">Subject</label>
+            <input class="input-field" id="email-subject" placeholder="Subject line">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Body</label>
+            <textarea class="editor-textarea" rows="14" id="email-body" placeholder="Dear …"></textarea>
+          </div>
+          <div id="ai-email-check-out" class="ai-response" style="display:none"></div>
+        </div>
+
+        <div class="card-head" style="border-top:1px solid var(--gray-100)">Email Netiquette Rules</div>
+        <ul class="rules-list">
+          <li>Use a clear, specific subject line</li>
+          <li>Address recipient by name (Dear Mr./Ms. Last Name)</li>
+          <li>No abbreviations (lol, btw, imho) or emojis</li>
+          <li>Reply within 24–48 hours</li>
+          <li>Do NOT send the same email multiple times</li>
+          <li>Proofread before sending</li>
+          <li>Use your official KFUPM email for academic correspondence</li>
+          <li>Instructors may only be contacted by email or in person (not WhatsApp)</li>
+        </ul>
+      </div>
+    </div>`;
+  }
+
+  /* ══════════════════════════════════════════════════════════════
+     JOB AD ANALYZER TAB
+  ══════════════════════════════════════════════════════════════ */
+  function renderJobAdTab(s) {
+    return `
+    <div class="card-grid-2" style="gap:20px">
+      <div class="card">
+        <div class="card-head">Job Advertisement</div>
+        <div class="card-body">
+          <div class="form-group">
+            <label class="form-label">Paste the job advertisement here</label>
+            <textarea class="editor-textarea" rows="18" id="job-ad-text"
+              placeholder="Paste the full job advertisement text here…"
+              oninput="jobs._saveJobAd(this.value)">${escHtml(s.jobs.jobAdText||'')}</textarea>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-primary btn-sm" onclick="jobs._analyzeJobAd()">✦ AI: Analyze Job Ad</button>
+            <button class="btn btn-secondary btn-sm" onclick="jobs._aiMatchResume()">✦ AI: Match to My Résumé</button>
+            <button class="btn btn-secondary btn-sm" onclick="jobs._aiDraftCL()">✦ AI: Draft Cover Letter</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">Analysis Results</div>
+        <div style="padding:16px;min-height:200px" id="job-ad-analysis">
+          ${s.jobs.jobAdAnalysis
+            ? `<div class="ai-response" style="background:var(--gray-50)">${escHtml(s.jobs.jobAdAnalysis)}</div>`
+            : '<p class="text-sm text-muted">Paste a job ad and click "Analyze" to extract key requirements.</p>'}
+        </div>
+
+        <div class="card-head" style="border-top:1px solid var(--gray-100)">What to Look for in a Job Ad</div>
+        <ul class="rules-list">
+          <li><strong>Required qualifications:</strong> education, certifications, years of experience</li>
+          <li><strong>Technical skills:</strong> languages, tools, platforms mentioned</li>
+          <li><strong>Soft skills:</strong> communication, teamwork, problem-solving</li>
+          <li><strong>Key responsibilities:</strong> what you will actually do</li>
+          <li><strong>Company culture:</strong> values, mission statements</li>
+          <li><strong>Keywords:</strong> repeat in your cover letter and résumé</li>
+        </ul>
+      </div>
+    </div>`;
+  }
+
+  /* ══════════════════════════════════════════════════════════════
+     AI HELPERS
+  ══════════════════════════════════════════════════════════════ */
+  async function aiCall(outId, messages) {
+    const el = document.getElementById(outId);
+    if (!el) return;
+    el.style.display = 'block';
+    el.className = 'ai-response loading';
+    el.textContent = '';
+    try {
+      await App.callAI(messages, text => {
+        el.className = 'ai-response';
+        el.textContent = text;
+      });
+    } catch (e) {
+      el.className = 'ai-response';
+      el.innerHTML = `<span style="color:#dc2626">Error: ${escHtml(e.message)}</span>`;
+    }
+  }
+
+  function aiCoverLetter() {
+    const s = App.getState();
+    const f = s.jobs.clFields || {};
+    aiCall('ai-cl-out', [{
+      role: 'user',
+      content: `Write a professional one-page cover letter for an ENGL 214 KFUPM student (CS/IT major).
+Details:
+- Applicant: ${f.name || '[Name]'}
+- Position: ${f.position || '[Position not specified]'}
+- Company: ${f.company || '[Company not specified]'}
+- Opening notes: ${f.opening || '(none provided)'}
+- Body notes: ${f.body || '(none provided)'}
+
+Requirements:
+- Professional business letter format
+- "You attitude" — focus on what you offer them
+- 3 paragraphs: opening (why applying), body (skills/value), closing (call to action)
+- No more than one page
+- Formal, confident tone`
+    }]);
+  }
+
+  function aiImproveCL() {
+    const s = App.getState();
+    const f = s.jobs.clFields || {};
+    const text = [f.opening, f.body, f.closing].filter(Boolean).join('\n\n');
+    if (!text) { alert('Please write something first, then click Improve.'); return; }
+    aiCall('ai-cl-out', [{
+      role: 'user',
+      content: `Improve this cover letter for a CS/IT student applying at KFUPM. Focus on: professional tone, "you attitude", stronger action verbs, and specificity. Do not change the core content.\n\n${text}`
+    }]);
+  }
+
+  function aiResume() {
+    const s = App.getState();
+    const rf = s.jobs.resumeFields || {};
+    const exp = rf.exp || '';
+    if (!exp) { alert('Add your experience first.'); return; }
+    aiCall('ai-rv-out', [{
+      role: 'user',
+      content: `Improve these résumé bullet points for a CS/IT student. Make them stronger using action verbs, quantified results where possible, and concise language (each bullet ≤ 15 words ideally). Do not invent facts.\n\n${exp}`
+    }]);
+  }
+
+  function aiResumeCheck() {
+    const s = App.getState();
+    const rf = s.jobs.resumeFields || {};
+    const full = Object.values(rf).join('\n');
+    aiCall('ai-rv-out', [{
+      role: 'user',
+      content: `Review this CS/IT student résumé for ENGL 214 KFUPM. Check: format (1 page, reverse chronological), completeness, action verbs, specificity, and professional language. Give 5 specific improvement suggestions.\n\n${full}`
+    }]);
+  }
+
+  function aiWriteEmail() {
+    const prompt = document.getElementById('email-prompt')?.value || '';
+    if (!prompt.trim()) { alert('Describe the email you need first.'); return; }
+    aiCall('ai-email-out', [{
+      role: 'user',
+      content: `Write a professional email for a KFUPM CS/IT student.
+Context: ${prompt}
+Requirements: formal salutation (Dear Mr./Ms. Last Name), clear subject line, professional tone, no emojis or abbreviations, signed with full name and contact.
+Format the output clearly with Subject: on the first line, then the email body.`
+    }]);
+  }
+
+  function aiCheckEmail() {
+    const subject = document.getElementById('email-subject')?.value || '';
+    const body    = document.getElementById('email-body')?.value || '';
+    if (!body.trim()) { alert('Write an email first.'); return; }
+    aiCall('ai-email-check-out', [{
+      role: 'user',
+      content: `Review this professional email for tone, netiquette, grammar, and format.\n\nSubject: ${subject}\n\n${body}\n\nGive specific feedback: What is good? What should be changed? Is the tone appropriate for a professional/academic context?`
+    }]);
+  }
+
+  function loadEmailTemplate(idx) {
+    const t = EMAIL_TEMPLATES[idx];
+    if (!t) return;
+    const subj = document.getElementById('email-subject');
+    const body = document.getElementById('email-body');
+    if (subj) subj.value = t.subject;
+    if (body) body.value = t.body;
+  }
+
+  function analyzeJobAd() {
+    const text = document.getElementById('job-ad-text')?.value || '';
+    if (!text.trim()) { alert('Paste a job advertisement first.'); return; }
+    const el = document.getElementById('job-ad-analysis');
+    if (el) { el.innerHTML = '<div class="ai-response loading"></div>'; }
+
+    App.callAI([{
+      role: 'user',
+      content: `Analyze this job advertisement for a CS/IT student at KFUPM.
+Extract and clearly present:
+1. **Required qualifications** (education, experience, certifications)
+2. **Technical skills required** (list each specifically)
+3. **Soft skills mentioned**
+4. **Key responsibilities** (top 5)
+5. **Keywords to include in cover letter and résumé**
+6. **Fit assessment**: How well does this role match a CS/IT student? What gaps might they have?
+
+Job advertisement:
+${text}`
+    }], text => {
+      const el = document.getElementById('job-ad-analysis');
+      if (el) el.innerHTML = `<pre style="white-space:pre-wrap;font-size:13px;line-height:1.7">${escHtml(text)}</pre>`;
+      App.getState().jobs.jobAdAnalysis = text;
+      App.save();
+    }).catch(e => {
+      const el = document.getElementById('job-ad-analysis');
+      if (el) el.innerHTML = `<span style="color:var(--red)">Error: ${escHtml(e.message)}</span>`;
+    });
+  }
+
+  function aiMatchResume() {
+    const s = App.getState();
+    const adText = document.getElementById('job-ad-text')?.value || s.jobs.jobAdText || '';
+    const rf = s.jobs.resumeFields || {};
+    if (!adText.trim()) { alert('Paste a job ad first.'); return; }
+    const el = document.getElementById('job-ad-analysis');
+    if (el) el.innerHTML = '<div class="ai-response loading"></div>';
+    App.callAI([{
+      role: 'user',
+      content: `Compare this student's résumé against the job advertisement and identify:
+1. Skills/experience that MATCH
+2. GAPS the student should address
+3. Specific phrases from the job ad to mirror in the cover letter
+4. Tailoring suggestions for the résumé
+
+JOB ADVERTISEMENT:
+${adText}
+
+STUDENT RÉSUMÉ:
+${Object.values(rf).join('\n')}`
+    }], text => {
+      const el = document.getElementById('job-ad-analysis');
+      if (el) el.innerHTML = `<pre style="white-space:pre-wrap;font-size:13px;line-height:1.7">${escHtml(text)}</pre>`;
+    }).catch(e => {
+      const el = document.getElementById('job-ad-analysis');
+      if (el) el.innerHTML = `<span style="color:var(--red)">Error: ${escHtml(e.message)}</span>`;
+    });
+  }
+
+  function aiDraftCL() {
+    const adText = document.getElementById('job-ad-text')?.value || '';
+    if (!adText.trim()) { alert('Paste a job ad first.'); return; }
+    const s = App.getState();
+    const rf = s.jobs.resumeFields || {};
+    const el = document.getElementById('job-ad-analysis');
+    if (el) el.innerHTML = '<div class="ai-response loading"></div>';
+    App.callAI([{
+      role: 'user',
+      content: `Write a tailored cover letter for this CS/IT KFUPM student applying to this job.
+Student info: ${Object.values(rf).slice(0,4).join(' | ')}
+Job advertisement: ${adText.slice(0,1500)}
+
+Requirements: 1 page, professional, "you attitude", mentions specific company details from the ad, 3 paragraphs.`
+    }], text => {
+      const el = document.getElementById('job-ad-analysis');
+      if (el) el.innerHTML = `<pre style="white-space:pre-wrap;font-size:13px;line-height:1.7">${escHtml(text)}</pre>`;
+    }).catch(e => {
+      const el = document.getElementById('job-ad-analysis');
+      if (el) el.innerHTML = `<span style="color:var(--red)">Error: ${escHtml(e.message)}</span>`;
+    });
+  }
+
+  function saveJobAd(value) {
+    const s = App.getState();
+    s.jobs.jobAdText = value;
+    App.save();
+  }
+
+  function copyCL() {
+    const el = document.getElementById('cl-preview');
+    if (el) navigator.clipboard.writeText(el.innerText).then(() => alert('Copied to clipboard!'));
+  }
+
+  /* ══════════════════════════════════════════════════════════════
+     MAIN RENDER
+  ══════════════════════════════════════════════════════════════ */
+  function render() {
+    const el = document.getElementById('section-jobs');
+    if (!el) return;
+    const s = App.getState();
+
+    el.innerHTML = `
+    <div class="page-header">
+      <h1>Job Skills</h1>
+      <p>Cover letter · Résumé · Business emails · Job ad analyzer · <strong>10% of grade</strong></p>
+    </div>
+
+    <div class="alert alert-info" style="margin-bottom:20px">
+      <strong>Assignment due Thu 16 Apr 2026:</strong> Job Advertisement + Application Letter (1 page) + Résumé (1 page) — 10%
+    </div>
+
+    <div class="job-tabs">
+      <button class="job-tab ${activeTab==='cover'?'active':''}" onclick="jobs._setTab('cover')">Cover Letter</button>
+      <button class="job-tab ${activeTab==='resume'?'active':''}" onclick="jobs._setTab('resume')">Résumé</button>
+      <button class="job-tab ${activeTab==='email'?'active':''}" onclick="jobs._setTab('email')">Business Email</button>
+      <button class="job-tab ${activeTab==='jobad'?'active':''}" onclick="jobs._setTab('jobad')">Job Ad Analyzer</button>
+    </div>
+
+    <div id="jobs-tab-content">
+      ${activeTab === 'cover'  ? renderCoverTab(s)  : ''}
+      ${activeTab === 'resume' ? renderResumeTab(s)  : ''}
+      ${activeTab === 'email'  ? renderEmailTab()    : ''}
+      ${activeTab === 'jobad'  ? renderJobAdTab(s)   : ''}
+    </div>`;
+  }
+
+  function setTab(tab) {
+    activeTab = tab;
+    render();
+  }
+
+  return {
+    render,
+    _setTab:          setTab,
+    _setClField:      setClField,
+    _setRf:           setRf,
+    _buildCLPreview:  () => { const s=App.getState(); const el=document.getElementById('cl-preview'); if(el) el.innerHTML=buildCLPreview(s); },
+    _copyCL:          copyCL,
+    _saveJobAd:       saveJobAd,
+    _aiCoverLetter:   aiCoverLetter,
+    _aiImproveCL:     aiImproveCL,
+    _aiResume:        aiResume,
+    _aiResumeCheck:   aiResumeCheck,
+    _aiWriteEmail:    aiWriteEmail,
+    _aiCheckEmail:    aiCheckEmail,
+    _loadEmailTemplate: loadEmailTemplate,
+    _analyzeJobAd:    analyzeJobAd,
+    _aiMatchResume:   aiMatchResume,
+    _aiDraftCL:       aiDraftCL,
+  };
+})();
+
+</script>
+
+</body>
+</html>
